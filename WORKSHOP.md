@@ -19,9 +19,14 @@ You may adapt and share the included menu examples and artwork in your own nonco
 Terms and contribution permissions
 https://github.com/sagefhopkins/nativewebmenus/blob/main/LICENSE
 
-## Initial release notes
+## 1.0.1 update notes (draft)
 
-- Spatial navigation, focus outlines, configurable shortcuts and TV-safe scaling
+- Use the D-pad or left stick to navigate existing clickable elements. A / Cross selects and B / Circle goes back or closes.
+- Open Harbor with LB / L1 + D-pad Right. F7, mouse, arrow keys, Enter and Escape are also supported.
+- Added focus outlines, automatic input hints, developer-configurable shortcuts and scaling with TV margins.
+- Tested in Reforger PC diagnostics and the browser preview with simulated inputs. Physical console validation is pending.
+
+## 1.0.0 release notes
 
 - Native widget rendering with hover and selection states
 - Image switching, background images and sprite-sheet cropping using native ImageWidgets. Remote images must be bundled before release.

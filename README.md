@@ -8,12 +8,12 @@ Build interactive Arma Reforger menus with HTML, CSS and a JavaScript subset. Th
 
 ## Start here
 
-[Controller and keyboard controls](#controller-and-keyboard-controls)
+**Release status.** [Workshop 1.0.0](https://reforger.armaplatform.com/workshop/BC51783E9017C0D2-NativeWebMenus) uses F7 and mouse input. [Controller and keyboard navigation](#controller-and-keyboard-controls) is available in the source build and browser demo for the upcoming 1.0.1 update.
 
 | Goal | Start with |
 | --- | --- |
 | Try the sample without installing tools | Open [Harbor.html](Harbor.html) in a browser. Its delivery response is simulated. |
-| Try the add-on in a game session | Enable Native Web Menus and press **F7** or hold **LB / L1** and tap **D-pad Right** in gameplay with other menus closed. This applies to the demo-enabled build. |
+| Try the add-on in a game session | Close other menus in gameplay and press **F7**. In the 1.0.1 preview you can also hold **LB / L1** and tap **D-pad Right**. |
 | Build menus for another mod | Add the project dependency and follow [Your first menu](#your-first-menu). |
 | Work on the framework | Start with [Local development](#local-development) and run [Verification](#verification) before publishing. |
 
@@ -98,6 +98,8 @@ In [the interactive guide](Guide.html#playground), edit these snippets and press
 The sample does not spawn vehicles, perform server transactions or connect to a database. [Demo.c](NativeWebMenus/Scripts/Game/NWM/Demo.c) returns a local acknowledgment. Follow the call from `act()` through `settle()` in [menu.js](example/menu.js) to `Driver.finish()` in [fleet.js](example/fleet.js).
 
 ## Controller and keyboard controls
+
+These controls apply to the 1.0.1 preview. Workshop 1.0.0 players should use F7 and the mouse.
 
 | Action | Xbox | PlayStation | Keyboard |
 | --- | --- | --- | --- |

@@ -21,7 +21,7 @@ main{min-width:0;padding:36px 0 120px}article{max-width:870px}h1,h2,h3{line-heig
 <p>Build interactive Arma Reforger menus with HTML, CSS and a JavaScript subset. The add-on parses your source in Enforce Script and draws native widgets. Players need the packaged add-on and its game dependency. There is no browser, Node service or DLL to install.</p>
 <p><a href="Guide.html">Search the guide and try the playground</a> · <a href="Harbor.html">Open Harbor</a> · <a href="#your-first-menu">First menu</a> · <a href="#workshop-release">Workshop checklist</a></p>
 <h2 id="start-here">Start here</h2>
-<p><a href="#controller-and-keyboard-controls">Controller and keyboard controls</a></p>
+<p><strong>Release status.</strong> <a href="https://reforger.armaplatform.com/workshop/BC51783E9017C0D2-NativeWebMenus">Workshop 1.0.0</a> uses F7 and mouse input. <a href="#controller-and-keyboard-controls">Controller and keyboard navigation</a> is available in the source build and browser demo for the upcoming 1.0.1 update.</p>
 <table>
 <thead>
 <tr>
@@ -36,7 +36,7 @@ main{min-width:0;padding:36px 0 120px}article{max-width:870px}h1,h2,h3{line-heig
 </tr>
 <tr>
 <td>Try the add-on in a game session</td>
-<td>Enable Native Web Menus and press <strong>F7</strong> or hold <strong>LB / L1</strong> and tap <strong>D-pad Right</strong> in gameplay with other menus closed. This applies to the demo-enabled build.</td>
+<td>Close other menus in gameplay and press <strong>F7</strong>. In the 1.0.1 preview you can also hold <strong>LB / L1</strong> and tap <strong>D-pad Right</strong>.</td>
 </tr>
 <tr>
 <td>Build menus for another mod</td>
@@ -131,6 +131,7 @@ function add() {
 </ol>
 <p>The sample does not spawn vehicles, perform server transactions or connect to a database. <a href="NativeWebMenus/Scripts/Game/NWM/Demo.c">Demo.c</a> returns a local acknowledgment. Follow the call from <code>act()</code> through <code>settle()</code> in <a href="example/menu.js">menu.js</a> to <code>Driver.finish()</code> in <a href="example/fleet.js">fleet.js</a>.</p>
 <h2 id="controller-and-keyboard-controls">Controller and keyboard controls</h2>
+<p>These controls apply to the 1.0.1 preview. Workshop 1.0.0 players should use F7 and the mouse.</p>
 <table>
 <thead>
 <tr>
