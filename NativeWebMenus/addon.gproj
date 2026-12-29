@@ -1,0 +1,8 @@
+GameProject {
+ ID "NativeWebMenus"
+ GUID "BC51783E9017C0D2"
+ TITLE "Native Web Menus"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+}

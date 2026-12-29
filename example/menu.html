@@ -1,0 +1,45 @@
+<main>
+  <header class="row">
+    <i class="brand"></i>
+    <strong class="word">Harbor</strong>
+    <button id="nav0" onclick="go(0)">Overview</button>
+    <button id="nav1" onclick="go(1)">Contracts</button>
+    <button id="nav2" onclick="go(2)">Garage</button>
+    <button id="nav3" onclick="go(3)">Wallet</button>
+    <span class="space"></span>
+    <span class="avatar">SP</span>
+    <span class="profile">Sage Park</span>
+    <button id="exit" onclick="ui.close()">Close</button>
+  </header>
+  <section class="hero">
+    <span class="kicker">EVERON    /    LOCAL PREVIEW</span>
+    <h1 id="greeting">Welcome back, Sage</h1>
+    <p id="note">Pick a contract and take the scenic route.</p>
+  </section>
+  <div class="row stats">
+    <div class="row stat"><i class="badge art0"></i><div class="metric"><p>Wallet balance</p><h3 id="metric0"></h3></div></div>
+    <div class="row stat"><i class="badge art1"></i><div class="metric"><p>Today’s earnings</p><h3 id="metric1"></h3></div></div>
+    <div class="row stat"><i class="badge art2"></i><div class="metric"><p>Jobs completed</p><h3 id="metric2"></h3></div></div>
+    <div class="row stat"><i class="badge art3"></i><div class="metric"><p>Active vehicle</p><h3 id="metric3"></h3></div></div>
+  </div>
+  <section class="row body">
+    <section class="table">
+      <div class="row"><h2 id="listTitle">Available contracts</h2><button id="filter" onclick="toggleFilter()">Highest pay</button></div>
+      <div class="row columns"><span id="col0" class="first">CONTRACT</span><span id="col1" class="second">DESTINATION</span><span id="col2" class="third">PAYOUT</span></div>
+      <div class="row record"><span class="first" id="name0"></span><span class="second" id="route0"></span><span class="third" id="price0"></span><button class="pick" id="pick0" onclick="pick(0)">View</button></div>
+      <div class="row record"><span class="first" id="name1"></span><span class="second" id="route1"></span><span class="third" id="price1"></span><button class="pick" id="pick1" onclick="pick(1)">View</button></div>
+      <div class="row record"><span class="first" id="name2"></span><span class="second" id="route2"></span><span class="third" id="price2"></span><button class="pick" id="pick2" onclick="pick(2)">View</button></div>
+      <div class="row record"><span class="first" id="name3"></span><span class="second" id="route3"></span><span class="third" id="price3"></span><button class="pick" id="pick3" onclick="pick(3)">View</button></div>
+    </section>
+    <aside>
+      <div class="row"><span class="accent" id="status">CONTRACT PREVIEW</span><i class="detailIcon"></i></div>
+      <h2 id="title"></h2>
+      <p id="caption"></p>
+      <div class="rule"></div>
+      <div class="row"><span class="field" id="key0"></span><span class="value" id="value0"></span></div>
+      <div class="row"><span class="field" id="key1"></span><span class="value" id="value1"></span></div>
+      <div class="row"><span class="field" id="key2"></span><span class="value" id="value2"></span></div>
+      <button id="action" onclick="act()">Accept contract</button>
+    </aside>
+  </section>
+</main>

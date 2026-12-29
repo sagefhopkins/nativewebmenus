@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Native Web Menus · Developer guide</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-padding-top:94px}body{margin:0;color:#233c43;font:16px/1.65 "Segoe UI",system-ui,sans-serif;--green:#096559;--border:#dce6e4;--ink:#102f35}a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button,input,textarea{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d98037;outline-offset:3px}
+header{position:sticky;top:0;background:white;border-bottom:1px solid var(--border);z-index:4}header>div,.layout{max-width:1320px;margin:auto;padding:0 4%}header>div{height:70px;display:flex;align-items:center;gap:24px}header a,nav a{text-decoration:none}header a{font-weight:600;font-size:14px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.5px;color:var(--ink);margin-right:auto}.brand svg{width:33px}.primary{background:var(--green);border-radius:9px;border:0;padding:9px 17px;color:white;font-weight:600;font-size:14px}#toggle{display:none}
+.layout{display:grid;grid-template-columns:246px minmax(0,1fr);gap:5%}aside{position:sticky;top:70px;align-self:start;height:calc(100vh - 70px);padding:35px 12px 30px 0;overflow:auto;background:white}label,nav b,.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#627978;font-weight:750}input{width:100%;border:1px solid #cbdbd9;border-radius:9px;padding:8px 12px;color:inherit;font-size:14px;background:#f6f9f9}nav a{display:block;padding:6px 10px;margin:2px 0;color:#395257;border-radius:7px;line-height:1.45;font-size:14px}nav a.active,nav a:hover{background:#e1f3ec;color:#04554c}nav a.active{font-weight:650}nav b{display:block;margin:22px 10px 8px}#result{font-size:13px;color:#466360;margin:8px 0}
+main{min-width:0;padding:36px 0 120px}article{max-width:870px}h1,h2,h3{line-height:1.18;color:var(--ink);letter-spacing:-.035em}h1{font-size:clamp(32px,3.5vw,48px);margin:10px 0 0}h2{font-size:30px;margin:50px 0 18px;padding-top:32px;border-top:1px solid var(--border)}h3{font-size:21px;margin:30px 0 12px}.hero{border-radius:18px;background:#d4eeed;position:relative;overflow:hidden;padding:30px 30px 104px;margin-bottom:22px}.hero svg{position:absolute;bottom:0;right:0;width:76%;max-height:137px}.eyebrow{color:#16645e}article>p:first-of-type{font-size:18px;line-height:1.6;max-width:760px}article>p:nth-of-type(2){font-size:14px;font-weight:600}li{padding:3px 0}ol,ul{padding-left:24px}code,textarea{font:14px/1.6 Consolas,monospace}code{background:#eaf1f1;color:#164d4b;padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}pre{background:#102f35;color:#dcf6ee;padding:18px 20px;overflow:auto;margin:0;border-radius:0 0 11px 11px}pre code{color:inherit;background:none;padding:0}.bar{display:flex;align-items:center;justify-content:space-between;background:#1b4146;border-radius:11px 11px 0 0;padding:8px 14px;color:#a7e6d0;text-transform:uppercase;font:600 12px "Segoe UI",sans-serif;letter-spacing:1.5px;margin-top:18px}.bar button{background:#31575b;color:white;border:0;border-radius:6px;font-size:13px;padding:5px 11px}.scroll{overflow:auto;border:1px solid var(--border);border-radius:12px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:12px 16px;vertical-align:top}th{background:#eef5f4;color:#23494e}td{border-top:1px solid var(--border)}td:first-child{min-width:155px;font-weight:600}tr:nth-child(even){background:#fbfcfc}#lab{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:14px;overflow:hidden}#editor{min-width:0;background:#103137;color:white;padding:14px}#editor button{border:0;border-radius:6px;background:transparent;color:#c6e7e0;font-size:14px;padding:5px 10px}#editor button[aria-pressed=true]{background:#326066;color:white}#editor textarea{display:block;width:100%;height:270px;resize:vertical;border:0;background:transparent;color:#e3f7ef;margin-top:12px}iframe{border:0;width:100%;height:100%;min-height:318px;background:#d0e1e2}.toolbar{display:flex;gap:12px;align-items:center;margin:14px 0}.toolbar span{font-size:13px}.quiet{border:1px solid var(--border);border-radius:9px;padding:8px 14px;background:white;color:var(--green);font-size:14px}
+@media(max-width:1000px){.layout{grid-template-columns:205px minmax(0,1fr);gap:4%}#lab{grid-template-columns:1fr}.hero{padding-bottom:80px}}
+@media(max-width:800px){header>div{gap:10px;height:60px}.brand{font-size:16px}.brand svg{width:26px}.layout{display:block}#toggle{display:block}header .src{display:none}header .primary{font-size:12px;padding:8px}aside{position:fixed;display:none;z-index:3;top:60px;left:0;width:min(90vw,320px);height:calc(100vh - 60px);padding:24px;box-shadow:10px 0 40px #112e3930}aside.open{display:block}main{padding-top:18px}.hero{padding:22px 18px 78px}.hero svg{width:94%}h2{font-size:25px}td:first-child{min-width:105px}td,th{padding:9px;overflow-wrap:anywhere}body{font-size:15px}#editor textarea{height:200px}.toolbar{flex-wrap:wrap}}
+</style></head>
+<body>
+<header><div><button class="quiet" id="toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+<a class="brand" href="#native-web-menus"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#096559"/><path fill="#fff" d="M6 22 15 8h6l-9 14zM7 25h22v2H7z"/><path fill="#acf6c1" d="m15 22 8-12 7 12z"/></svg>Native Web Menus</a>
+<a class="src" href="README.md">Markdown</a><a class="primary" href="Harbor.html">Try Harbor ↗</a></div></header>
+<div class="layout"><aside id="sidebar"><label for="search">Find a topic</label><input type="search" id="search" placeholder="Search the guide   /"><div id="result" role="status"></div><nav aria-label="Guide sections"></nav></aside>
+<main><article>@@CONTENT@@</article></main></div>
+<template id="mast"><div class="hero"><div class="eyebrow">Arma Reforger &nbsp; / &nbsp; Developer guide</div><svg viewBox="450 0 646 174" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">@@ART@@</svg></div></template>
+<template id="demo"><h2 id="playground">Playground</h2>
+<p>Edit the counter and choose Run. This sandbox uses browser JavaScript, a small UI shim and sample data. Only run code you trust. Changes stay in this tab and do not update the mod.</p>
+<div id="lab"><div id="editor"><button aria-pressed="true">HTML</button><button aria-pressed="false">CSS</button><button aria-pressed="false">JS</button><textarea spellcheck="false" aria-label="Example source"></textarea></div><iframe title="Counter preview" sandbox="allow-scripts"></iframe></div>
+<div class="toolbar"><button class="primary" id="run">Run example</button><button class="quiet" id="reset">Reset</button><span id="output" role="status"></span></div></template>
+<script>
+const $=s=>document.querySelector(s);
+const title=$('h1');title.before($('#mast').content.cloneNode(true));$('.hero').append(title);
+$('#harbor-walkthrough').before($('#demo').content.cloneNode(true));
+const selfLink=$('article a[href="Guide.html"]');
+selfLink.href='#playground';selfLink.textContent='Try the playground';
+const initial=['html','css','js'].map(key=>$('pre code.language-'+key).textContent.trim());
+let files=[...initial],selected=0;
+const editor=$('#editor textarea'),tabs=[...document.querySelectorAll('#editor button')];
+function switchTo(index){selected=index;editor.value=files[index];tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===index))}
+tabs.forEach((t,i)=>t.onclick=()=>switchTo(i));editor.oninput=()=>files[selected]=editor.value;
+function run(){
+ const [html,css,js]=files;
+ const safeHead='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">';
+ const bridge="const ui={setText:(id,v)=>document.getElementById(id).textContent=v,getText:id=>document.getElementById(id).textContent,active:(id,v)=>document.getElementById(id).classList.toggle('selected',v),close:()=>document.body.textContent='Closed. Run the example to reopen.'};";
+ $('iframe').srcdoc=safeHead+'<style>*{box-sizing:border-box;margin:0;border:0;font:inherit}body{padding:12px;display:grid;place-items:center;min-height:96vh;font:18px Segoe UI,sans-serif;color:#194247}main,div,section{display:flex;flex-direction:column;max-width:100%}button{cursor:pointer}button:hover{background:var(--hover)!important}.selected{background:var(--active)}'+css+'</style><body>'+html+'<script>window.onerror=(m)=>{document.body.textContent=m};'+bridge+'<\/script><script>'+js+'<\/script>';
+ $('#output').textContent='Browser preview updated';
+}
+$('#run').onclick=run;$('#reset').onclick=()=>{files=[...initial];switchTo(0);run()};switchTo(0);run();
+for(const table of document.querySelectorAll('table')){const wrap=document.createElement('div');wrap.className='scroll';table.before(wrap);wrap.append(table)}
+for(const pre of document.querySelectorAll('pre')){
+ const bar=document.createElement('div'),btn=document.createElement('button');bar.className='bar';bar.textContent=pre.firstElementChild.className.replace('language-','');btn.textContent='Copy';
+ btn.onclick=async()=>{try{await navigator.clipboard.writeText(pre.innerText);btn.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='Press Ctrl+C'}setTimeout(()=>btn.textContent='Copy',2200)};
+ bar.append(btn);pre.before(bar)
+}
+const groups={'start-here':'Get started','html-and-events':'Reference','integration-recipes':'Examples and release'};
+const sections=[...document.querySelectorAll('article h2')].map(h=>{
+ if(groups[h.id]){const b=document.createElement('b');b.textContent=groups[h.id];$('nav').append(b)}
+ const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;$('nav').append(a);
+ let content=h.textContent;for(let n=h.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)content+=' '+n.textContent;
+ return {a,h,content:content.toLowerCase()}
+});
+function sidebar(open){$('#sidebar').classList.toggle('open',open);$('#toggle').setAttribute('aria-expanded',open)}
+$('#toggle').onclick=()=>sidebar(!$('#sidebar').classList.contains('open'));
+$('nav').onclick=e=>{if(e.target.closest('a'))sidebar(false)};
+const search=$('#search');
+search.oninput=()=>{const query=search.value.trim().toLowerCase();let count=0;for(const s of sections){s.a.hidden=!s.content.includes(query);if(!s.a.hidden)count++}document.querySelectorAll('nav b').forEach(b=>b.hidden=!!query);$('#result').textContent=query?count+' matching sections':''};
+search.onkeydown=e=>{if(e.key==='Enter')sections.find(s=>!s.a.hidden)?.a.click()};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['TEXTAREA','INPUT'].includes(e.target.tagName)){e.preventDefault();sidebar(true);search.focus()}if(e.key==='Escape'){sidebar(false);search.value='';search.oninput();search.blur()}});
+function mark(){const visible=sections.filter(s=>s.h.getBoundingClientRect().top<=115).pop()||sections[0];sections.forEach(s=>s.a.classList.toggle('active',s===visible))}
+addEventListener('scroll',mark,{passive:true});mark();
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script></body></html>

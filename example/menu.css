@@ -1,0 +1,52 @@
+main { width: 1160px; padding: 32px; gap: 20px; background-color: #f4f6f7; color: #152e35; font-size: 17px; border-radius: 24px; }
+.row { display: flex; flex-direction: row; }
+header { height: 44px; gap: 6px; }
+.brand { width: 44px; height: 44px; --art: logo; }
+.word { width: 177px; height: 44px; font-size: 29px; }
+button { width: 114px; height: 44px; font-size: 16px; color: #38525b; border-radius: 12px; text-align: center; --hover: #e3e9ec; --active: #d3eee6; }
+.space { width: 95px; }
+.avatar { width: 44px; height: 44px; background-color: #fbd5ac; color: #773519; border-radius: 22px; text-align: center; }
+.profile { width: 106px; height: 44px; padding: 6px; }
+#exit { background-color: #ffffff; width: 96px; --hover: #fce4dc; }
+.hero { background-color: #d4eeed; height: 174px; padding: 28px; gap: 7px; border-radius: 18px; --art: coast; }
+.kicker { font-size: 14px; color: #1b6763; }
+h1 { font-size: 40px; height: 52px; }
+#note { color: #335b63; font-size: 18px; }
+.stats { background-color: #ffffff; padding: 20px; border-radius: 16px; }
+.stat { width: 264px; gap: 14px; }
+.badge { width: 56px; height: 56px; border-radius: 16px; }
+.art0 { background-color: #dcf3ea; --art: cash; }
+.art1 { background-color: #fff0dc; --art: chart; }
+.art2 { background-color: #eae7fc; --art: tick; }
+.art3 { background-color: #deecfc; --art: car; }
+.metric { width: 192px; }
+p { font-size: 16px; color: #61747c; }
+h3 { font-size: 23px; }
+.body { gap: 20px; }
+.table { width: 708px; background-color: #ffffff; padding: 24px; border-radius: 18px; gap: 10px; height: 380px; }
+h2 { font-size: 24px; height: 40px; }
+#listTitle { width: 508px; }
+#filter { width: 152px; height: 38px; background-color: #edf3f3; color: #106c60; --hover: #d6ebe8; }
+.columns { color: #6b8089; font-size: 13px; height: 28px; }
+.record { height: 53px; }
+.first { width: 234px; height: 38px; }
+.second { width: 192px; height: 38px; color: #657881; }
+.third { width: 140px; height: 38px; }
+.pick { width: 94px; height: 38px; background-color: #f1f5f5; color: #146d61; --hover: #e2f5ed; }
+aside { width: 368px; height: 380px; padding: 26px; gap: 12px; background-color: #103b3d; color: #ffffff; border-radius: 18px; }
+.accent { width: 274px; height: 38px; font-size: 14px; color: #95e0cc; }
+.detailIcon { width: 38px; height: 38px; --art: compass; }
+#caption { color: #c2d9d9; height: 33px; }
+.rule { background-color: #366060; height: 1px; }
+.field { width: 133px; color: #b3cece; height: 29px; font-size: 16px; }
+.value { width: 183px; height: 29px; }
+#action { width: 316px; height: 50px; background-color: #b8f5c7; color: #113f35; font-size: 18px; --hover: #8ceeb7; }
+.word { font-weight: 700; }
+h1 { font-weight: 700; }
+h2 { font-weight: 700; }
+h3 { font-weight: 700; }
+button { font-weight: 700; }
+.first { font-weight: 700; }
+.third { font-weight: 700; }
+.accent { font-weight: 700; }
+.kicker { font-weight: 700; }

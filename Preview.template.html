@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor · Everon</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; font:inherit; border:none; }
+body { background:#d5e1e4; display:grid; place-items:center; min-height:100vh; font-family:"Segoe UI", sans-serif; }
+main { display:flex; flex-direction:column; box-shadow:0 22px 60px #133c4926; }
+section,div,aside,header { display:flex; flex-direction:column; }
+button { background:transparent; cursor:pointer; font-weight:600; transition:background 120ms; }
+button:hover { background:var(--hover) !important; }
+button[aria-pressed=true] {background:var(--active);color:#096755;}
+button:focus-visible {outline:3px solid #fc925c;}
+strong,h1,h2,h3 { font-weight:700;letter-spacing:-.035em; }
+span,strong,h1,h2,h3,p { display:flex;align-items:center; }
+p { min-height:26px; }
+h3 { min-height:33px; }
+#reopen { background:white; padding:16px 28px; }
+[hidden] {display:none!important;}
+@@CSS@@
+.avatar {justify-content:center;font-weight:600;}
+.kicker,.accent,.columns {letter-spacing:.08em;font-weight:700;}
+.kicker {height:24px;}
+.record {border-top:1px solid #e8edef; padding-top:8px;}
+.first,.third {font-weight:600;}
+.metric p {font-size:15px;}
+.hero,i {position:relative;overflow:hidden;}
+svg {position:absolute;inset:0;pointer-events:none;}
+</style>
+<button hidden id="reopen" onclick="location.reload()">Open Harbor</button>
+@@HTML@@
+<script>
+const byId = id => document.getElementById(id);
+const ui = {
+  setText(id,value){ byId(id).textContent=value; },
+  active(id,value){ byId(id).setAttribute('aria-pressed',String(value)); },
+  close(){document.querySelector('main').hidden=true;byId('reopen').hidden=false;}
+};
+const game = {callAsync: async name => { if (name === 'delivery') return 'ok'; throw Error(name); }};
+const art = {};
+for (const line of `@@ART@@`.trim().split(/\r?\n/)){
+  const [id,fill,...coords] = line.split(' ');
+  art[id] = (art[id]||'') + '<polygon fill="#'+fill+'" points="'+coords.join(' ')+'"/>';
+}
+for (const node of document.querySelectorAll('i,.hero')) {
+  const id = getComputedStyle(node).getPropertyValue('--art').trim();
+  node.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="100%" height="100%">'+art[id]+'</svg>');
+}
+function fit(){document.querySelector('main').style.zoom=Math.min(1,(innerWidth-20)/1160,(innerHeight-20)/818);}
+addEventListener('resize',fit);fit();
+@@MODULE@@
+@@SCRIPT@@
+</script></html>

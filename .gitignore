@@ -1,0 +1,8 @@
+# Workbench regenerates resource indexes and packed builds.
+*.rdb
+*.pak
+*.log
+*.dmp
+.local/
+.env
+.env.*

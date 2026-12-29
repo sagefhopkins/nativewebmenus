@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Native Web Menus · Developer guide</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-padding-top:94px}body{margin:0;color:#233c43;font:16px/1.65 "Segoe UI",system-ui,sans-serif;--green:#096559;--border:#dce6e4;--ink:#102f35}a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button,input,textarea{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d98037;outline-offset:3px}
+header{position:sticky;top:0;background:white;border-bottom:1px solid var(--border);z-index:4}header>div,.layout{max-width:1320px;margin:auto;padding:0 4%}header>div{height:70px;display:flex;align-items:center;gap:24px}header a,nav a{text-decoration:none}header a{font-weight:600;font-size:14px}.brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.5px;color:var(--ink);margin-right:auto}.brand svg{width:33px}.primary{background:var(--green);border-radius:9px;border:0;padding:9px 17px;color:white;font-weight:600;font-size:14px}#toggle{display:none}
+.layout{display:grid;grid-template-columns:246px minmax(0,1fr);gap:5%}aside{position:sticky;top:70px;align-self:start;height:calc(100vh - 70px);padding:35px 12px 30px 0;overflow:auto;background:white}label,nav b,.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#627978;font-weight:750}input{width:100%;border:1px solid #cbdbd9;border-radius:9px;padding:8px 12px;color:inherit;font-size:14px;background:#f6f9f9}nav a{display:block;padding:6px 10px;margin:2px 0;color:#395257;border-radius:7px;line-height:1.45;font-size:14px}nav a.active,nav a:hover{background:#e1f3ec;color:#04554c}nav a.active{font-weight:650}nav b{display:block;margin:22px 10px 8px}#result{font-size:13px;color:#466360;margin:8px 0}
+main{min-width:0;padding:36px 0 120px}article{max-width:870px}h1,h2,h3{line-height:1.18;color:var(--ink);letter-spacing:-.035em}h1{font-size:clamp(32px,3.5vw,48px);margin:10px 0 0}h2{font-size:30px;margin:50px 0 18px;padding-top:32px;border-top:1px solid var(--border)}h3{font-size:21px;margin:30px 0 12px}.hero{border-radius:18px;background:#d4eeed;position:relative;overflow:hidden;padding:30px 30px 104px;margin-bottom:22px}.hero svg{position:absolute;bottom:0;right:0;width:76%;max-height:137px}.eyebrow{color:#16645e}article>p:first-of-type{font-size:18px;line-height:1.6;max-width:760px}article>p:nth-of-type(2){font-size:14px;font-weight:600}li{padding:3px 0}ol,ul{padding-left:24px}code,textarea{font:14px/1.6 Consolas,monospace}code{background:#eaf1f1;color:#164d4b;padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}pre{background:#102f35;color:#dcf6ee;padding:18px 20px;overflow:auto;margin:0;border-radius:0 0 11px 11px}pre code{color:inherit;background:none;padding:0}.bar{display:flex;align-items:center;justify-content:space-between;background:#1b4146;border-radius:11px 11px 0 0;padding:8px 14px;color:#a7e6d0;text-transform:uppercase;font:600 12px "Segoe UI",sans-serif;letter-spacing:1.5px;margin-top:18px}.bar button{background:#31575b;color:white;border:0;border-radius:6px;font-size:13px;padding:5px 11px}.scroll{overflow:auto;border:1px solid var(--border);border-radius:12px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:12px 16px;vertical-align:top}th{background:#eef5f4;color:#23494e}td{border-top:1px solid var(--border)}td:first-child{min-width:155px;font-weight:600}tr:nth-child(even){background:#fbfcfc}#lab{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:14px;overflow:hidden}#editor{min-width:0;background:#103137;color:white;padding:14px}#editor button{border:0;border-radius:6px;background:transparent;color:#c6e7e0;font-size:14px;padding:5px 10px}#editor button[aria-pressed=true]{background:#326066;color:white}#editor textarea{display:block;width:100%;height:270px;resize:vertical;border:0;background:transparent;color:#e3f7ef;margin-top:12px}iframe{border:0;width:100%;height:100%;min-height:318px;background:#d0e1e2}.toolbar{display:flex;gap:12px;align-items:center;margin:14px 0}.toolbar span{font-size:13px}.quiet{border:1px solid var(--border);border-radius:9px;padding:8px 14px;background:white;color:var(--green);font-size:14px}
+@media(max-width:1000px){.layout{grid-template-columns:205px minmax(0,1fr);gap:4%}#lab{grid-template-columns:1fr}.hero{padding-bottom:80px}}
+@media(max-width:800px){header>div{gap:10px;height:60px}.brand{font-size:16px}.brand svg{width:26px}.layout{display:block}#toggle{display:block}header .src{display:none}header .primary{font-size:12px;padding:8px}aside{position:fixed;display:none;z-index:3;top:60px;left:0;width:min(90vw,320px);height:calc(100vh - 60px);padding:24px;box-shadow:10px 0 40px #112e3930}aside.open{display:block}main{padding-top:18px}.hero{padding:22px 18px 78px}.hero svg{width:94%}h2{font-size:25px}td:first-child{min-width:105px}td,th{padding:9px;overflow-wrap:anywhere}body{font-size:15px}#editor textarea{height:200px}.toolbar{flex-wrap:wrap}}
+</style></head>
+<body>
+<header><div><button class="quiet" id="toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+<a class="brand" href="#native-web-menus"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#096559"/><path fill="#fff" d="M6 22 15 8h6l-9 14zM7 25h22v2H7z"/><path fill="#acf6c1" d="m15 22 8-12 7 12z"/></svg>Native Web Menus</a>
+<a class="src" href="README.md">Markdown</a><a class="primary" href="Harbor.html">Try Harbor ↗</a></div></header>
+<div class="layout"><aside id="sidebar"><label for="search">Find a topic</label><input type="search" id="search" placeholder="Search the guide   /"><div id="result" role="status"></div><nav aria-label="Guide sections"></nav></aside>
+<main><article><h1 id="native-web-menus">Native Web Menus</h1>
+<p>Build interactive Arma Reforger menus with HTML, CSS and a JavaScript subset. The add-on parses your source in Enforce Script and draws native widgets. Players need the packaged add-on and its game dependency. There is no browser, Node service or DLL to install.</p>
+<p><a href="Guide.html">Search the guide and try the playground</a> · <a href="Harbor.html">Open Harbor</a> · <a href="#your-first-menu">First menu</a> · <a href="#workshop-release">Workshop checklist</a></p>
+<h2 id="start-here">Start here</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Try the sample without installing tools</td>
+<td>Open <a href="Harbor.html">Harbor.html</a> in a browser. Its delivery response is simulated.</td>
+</tr>
+<tr>
+<td>Try the add-on in a game session</td>
+<td>Enable Native Web Menus and press <strong>F7</strong> in gameplay with other menus closed. This applies to the demo-enabled build.</td>
+</tr>
+<tr>
+<td>Build menus for another mod</td>
+<td>Add the project dependency and follow <a href="#your-first-menu">Your first menu</a>.</td>
+</tr>
+<tr>
+<td>Work on the framework</td>
+<td>Start with <a href="#local-development">Local development</a> and run <a href="#verification">Verification</a> before publishing.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What runs where</strong> — Workbench packages Enforce code, native resources and embedded menu sources. At runtime the client creates a frame for each element, draws native backgrounds and labels, then runs the initialization script once. A click executes in that menu's own scope. Closing the menu discards local state. Save persistent changes through your game code.</p>
+<h2 id="local-development">Local development</h2>
+<p>Use Windows, Steam, Arma Reforger and Arma Reforger Tools. Start Steam, open PowerShell in the repository root and run one command at a time. The scripts and HTML files live in the source distribution. Workshop players do not run them.</p>
+<pre><code class="language-powershell">.\WebMenus\Play.ps1 -Showcase
+</code></pre>
+<p>The showcase opens Harbor automatically on Everon. For a regular session run <code>.\WebMenus\Play.ps1</code>, leave the Game Master editor or deployment screen, then press <strong>F7</strong>. For a different Steam library use <code>.\WebMenus\Play.ps1 -SteamCommon 'D:\SteamLibrary\steamapps\common'</code>.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NativeWebMenus/addon.gproj">addon.gproj</a></td>
+<td>Open this project in Workbench. Its ID is <code>NativeWebMenus</code> and GUID is <code>BC51783E9017C0D2</code>.</td>
+</tr>
+<tr>
+<td><a href="example/menu.html">menu.html</a> and <a href="example/menu.css">menu.css</a></td>
+<td>Structure and styling</td>
+</tr>
+<tr>
+<td><a href="example/menu.js">menu.js</a> and <a href="example/fleet.js">fleet.js</a></td>
+<td>Entry script, vehicle data and driver state</td>
+</tr>
+<tr>
+<td><a href="example/art.txt">art.txt</a></td>
+<td>Named polygons for the native canvas and browser preview</td>
+</tr>
+<tr>
+<td><a href="Pack.ps1">Pack.ps1</a></td>
+<td>Regenerates <code>Example.c</code>, <code>Art.c</code> and <code>Harbor.html</code> from the sample</td>
+</tr>
+<tr>
+<td><a href="Play.ps1">Play.ps1</a></td>
+<td>Packs the sample, rebuilds the Workbench resource database and launches a diagnostic client</td>
+</tr>
+</tbody>
+</table>
+<p>Edit the sources under <code>example/</code>. Running <code>.\WebMenus\Pack.ps1</code> overwrites generated files. Relaunch the client after a change. The browser template is specific to Harbor and its fleet module. The native module packer also includes other sibling JavaScript files.</p>
+<h2 id="your-first-menu">Your first menu</h2>
+<p>Create a small counter in your own add-on. The example below is also available as a <a href="examples/NWM_FirstMenu.c">complete Enforce class</a>.</p>
+<ol>
+<li>Add <code>&quot;BC51783E9017C0D2&quot;</code> to the existing <code>Dependencies</code> block of your project's <code>addon.gproj</code>. Keep the rest of your dependencies. Make the framework available to Workbench and reload your project.</li>
+<li>Copy <a href="examples/NWM_FirstMenu.c">NWM_FirstMenu.c</a> into your add-on's <code>Scripts/Game/</code> directory. It wraps the following three snippets into one client-side class. The demo's F7 binding still opens Harbor.</li>
+<li>Call <code>NWM_FirstMenu.Open();</code> from an existing local player action when the workspace is ready and other menus are closed. The caller supplies the input binding. The function returns the menu, or null if opening fails.</li>
+<li>Press <strong>Add parcel</strong> twice. The caption should read <strong>Parcels 2</strong>. Close and reopen the counter to verify that it resets to zero.</li>
+</ol>
+<h3 id="markup">Markup</h3>
+<p>Give the label an ID so the script can find it. Only leaf elements can receive clicks.</p>
+<pre><code class="language-html">&lt;main&gt;
+  &lt;h2 id=&quot;count&quot;&gt;Parcels 0&lt;/h2&gt;
+  &lt;button onclick=&quot;add()&quot;&gt;Add parcel&lt;/button&gt;
+  &lt;button id=&quot;exit&quot; onclick=&quot;ui.close()&quot;&gt;Close&lt;/button&gt;
+&lt;/main&gt;
+</code></pre>
+<h3 id="styles">Styles</h3>
+<p>The buttons fill the available width. Centering and bold weight are applied to each button.</p>
+<pre><code class="language-css">main { width: 360px; padding: 24px; gap: 12px; background-color: #f4f7f7; color: #123d3b; border-radius: 18px; }
+h2 { font-size: 24px; font-weight: 700; }
+button { height: 46px; font-weight: 700; text-align: center; border-radius: 10px; background-color: #10675c; color: #ffffff; --hover: #094e47; }
+#exit { background-color: #deeeea; color: #123d3b; --hover: #c8e8df; }
+</code></pre>
+<h3 id="logic">Logic</h3>
+<p>Declare persistent variables once in the initialization script. Click handlers reuse the same scope.</p>
+<pre><code class="language-js">let parcels = 0;
+function add() {
+  parcels = parcels + 1;
+  ui.setText(&quot;count&quot;, &quot;Parcels &quot; + parcels);
+}
+</code></pre>
+<p>In <a href="Guide.html#playground">the interactive guide</a>, edit these snippets and press <strong>Run</strong>. The playground uses browser JavaScript. Verify game compatibility with the native interpreter before shipping.</p>
+<h2 id="harbor-walkthrough">Harbor walkthrough</h2>
+<p><a href="Harbor.html">Try the dashboard</a> or launch the showcase. All players, contracts, vehicles and amounts are sample data.</p>
+<ol>
+<li>Open <strong>Garage</strong>, select <strong>View</strong> beside Flatbed and choose <strong>Use this vehicle</strong>. The vehicle summary changes.</li>
+<li>Open <strong>Contracts</strong>, choose <strong>Next four</strong>, then <strong>View</strong> beside Relief packages. Check the distance and $940 payout.</li>
+<li>Choose <strong>Accept contract</strong>, then <strong>Complete delivery</strong>. The wallet should move from $8,420 to $9,360. Relief packages appears first in the ledger.</li>
+<li>Try <strong>Oldest first</strong> in Wallet, then return to Overview. Close the menu to clear the simulation.</li>
+</ol>
+<p>The sample does not spawn vehicles, perform server transactions or connect to a database. <a href="NativeWebMenus/Scripts/Game/NWM/Demo.c">Demo.c</a> returns a local acknowledgment. Follow the call from <code>act()</code> through <code>settle()</code> in <a href="example/menu.js">menu.js</a> to <code>Driver.finish()</code> in <a href="example/fleet.js">fleet.js</a>.</p>
+<h2 id="html-and-events">HTML and events</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Native behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main</code>, <code>section</code>, <code>header</code>, <code>div</code>, <code>aside</code></td>
+<td>Containers with children use a frame and stack their children.</td>
+</tr>
+<tr>
+<td><code>h1</code>, <code>p</code>, <code>span</code>, <code>strong</code></td>
+<td>A leaf displays one plain-text caption. Set size and weight explicitly.</td>
+</tr>
+<tr>
+<td><code>button</code> or another leaf with <code>onclick</code></td>
+<td>The handler runs on left-button release after a press. Leaving the element cancels the press.</td>
+</tr>
+<tr>
+<td><code>id=&quot;total&quot;</code></td>
+<td>Unique, case-sensitive lookup key for scripts and ID selectors</td>
+</tr>
+<tr>
+<td><code>class=&quot;row stat&quot;</code></td>
+<td>Space-separated names, matched separately by class selectors</td>
+</tr>
+<tr>
+<td><code>onclick=&quot;buy('van')&quot;</code></td>
+<td>Use double quotes outside and single quotes for strings inside. Move comparisons containing angle brackets into a named function.</td>
+</tr>
+</tbody>
+</table>
+<p>Tags act as selector names. There are no built-in browser controls, links or default heading styles. Use one root, matching closing tags and only the three attributes above. Keep text inside leaves. Mixed text and child nodes, HTML comments, entities, self-closing tags, inline styles and script tags are unsupported. The parser accepts up to 24 nested levels and 256 paired elements.</p>
+<h2 id="css-reference">CSS reference</h2>
+<p>Use one selector per rule. IDs outrank classes, which outrank tag names. Later rules win at equal priority. Only color and font size inherit. Use integer design units, optionally followed by <code>px</code>. The game scales them with the interface.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Accepted values and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>width</code>, <code>height</code></td>
+<td>Positive integers including padding. Root width defaults to 560. Children default to the inner parent width. Height defaults to content.</td>
+</tr>
+<tr>
+<td><code>padding</code>, <code>gap</code></td>
+<td>One integer each. Padding applies to all sides. Gap separates siblings.</td>
+</tr>
+<tr>
+<td><code>flex-direction</code></td>
+<td>Defaults to a column. Use <code>row</code> and set explicit child widths. The native renderer ignores <code>display</code>.</td>
+</tr>
+<tr>
+<td><code>color</code>, <code>background-color</code></td>
+<td>Six-digit hex such as <code>#10675c</code>. Omit the background for transparency.</td>
+</tr>
+<tr>
+<td><code>font-size</code>, <code>font-weight</code></td>
+<td>Default size 18. Weight <code>700</code> selects bundled Roboto Bold. Other weights use Roboto Regular.</td>
+</tr>
+<tr>
+<td><code>text-align</code></td>
+<td>Left by default. <code>center</code> centers a leaf caption.</td>
+</tr>
+<tr>
+<td><code>border-radius</code></td>
+<td>Integer corner radius limited to half the shorter side</td>
+</tr>
+<tr>
+<td><code>--hover</code>, <code>--active</code></td>
+<td>Six-digit hex background colors. Set a base background on the clickable leaf. Active takes priority over hover.</td>
+</tr>
+<tr>
+<td><code>--art</code></td>
+<td>A named image from the generated polygon catalog, for example <code>--art: coast</code>. Each art line contains a name, six hex digits without a hash and x/y pairs.</td>
+</tr>
+</tbody>
+</table>
+<p>For a 360-unit row with 20 units of padding and a 12-unit gap, two 154-unit children fit exactly. Text changes do not reflow the layout. Allow room for the longest label. Unsupported properties are ignored. There is no automatic wrapping, scrolling, percentage sizing, media query support, grid or general flexbox layout.</p>
+<h2 id="compatibility">Compatibility</h2>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>In-game status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Native frames, text, polygon art and mouse interaction</td>
+<td>Implemented</td>
+</tr>
+<tr>
+<td>Named imports, classes, promises and async functions</td>
+<td>Subset described below</td>
+</tr>
+<tr>
+<td>Client-to-Enforce calls</td>
+<td>Implemented through registered handlers</td>
+</tr>
+<tr>
+<td>HTTP, <code>fetch()</code>, JSON parsing and custom web fonts</td>
+<td>No built-in script API. The sample uses game fonts and local replies.</td>
+</tr>
+<tr>
+<td>Browser DOM, JavaScript timers and remote scripts</td>
+<td>Unsupported</td>
+</tr>
+<tr>
+<td>Console and controller navigation</td>
+<td>Unverified. The demo uses keyboard and mouse.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="enforce-integration">Enforce integration</h2>
+<p>Add NativeWebMenus (<code>BC51783E9017C0D2</code>) as a dependency. On the client, call this from a UI action when the workspace is ready.</p>
+<pre><code class="language-c">NWM_Menu menu = NWM_Menu.Open(markup, css, script);
+if (menu) menu.actions.onNative.Insert(OnNative);
+</code></pre>
+<p>Supply raw strings at runtime. The optional third argument runs once after widgets mount. To call custom handlers during initialization, open with two arguments, register the handlers, then call <code>menu.actions.Run(menu.document, script)</code>. On failure read <code>menu.actions.lastError</code>. See <a href="NativeWebMenus/Scripts/Game/NWM/Demo.c">Demo.c</a>. Remove Demo.c and the chimeraInputCommon.conf pair from a library-only build to omit the F7 demo. Keep the menu preset and layout.</p>
+<h2 id="javascript-api">JavaScript API</h2>
+<p>This separate example expects a label with <code>id=&quot;role&quot;</code>, a label with <code>id=&quot;task&quot;</code> and a button with <code>onclick=&quot;confirmRole()&quot;</code>. Each menu has independent state. This example uses a custom Enforce handler and reads its reply synchronously.</p>
+<pre><code class="language-js">function confirmRole() {
+  const role = ui.getText(&quot;role&quot;);
+  const message = game.call(&quot;preview&quot;, role);
+  ui.setText(&quot;task&quot;, message);
+}
+</code></pre>
+<pre><code class="language-c">void OnNative(NWM_NativeCall request, NWM_Document doc)
+{
+ if (request.name == &quot;preview&quot; &amp;&amp; request.args.Count() == 1)
+  request.Reply(&quot;Selected &quot; + request.args[0]);
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Script function</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ui.getText(id)</code>, <code>ui.setText(id, text)</code></td>
+<td>Read a caption or update a leaf widget</td>
+</tr>
+<tr>
+<td><code>ui.active(id, flag)</code></td>
+<td>Toggle the selected background of a mounted button using its <code>--active</code> color</td>
+</tr>
+<tr>
+<td><code>ui.close()</code></td>
+<td>Close the menu and stop execution</td>
+</tr>
+<tr>
+<td><code>game.getPlayerId()</code></td>
+<td>Read the local controller ID, or -1 if unavailable</td>
+</tr>
+<tr>
+<td><code>game.emit(name)</code></td>
+<td>Notify <code>actions.onEvent</code> listeners with the name and document</td>
+</tr>
+<tr>
+<td><code>game.call(name, ...args)</code></td>
+<td>Send string arguments to <code>actions.onNative</code> and require a string reply</td>
+</tr>
+<tr>
+<td><code>game.callAsync(name, ...args)</code></td>
+<td>Return a promise for an immediate or deferred native string reply</td>
+</tr>
+</tbody>
+</table>
+<p>For a one-way event, insert a callback with the signature <code>void OnMenuEvent(string name, NWM_Document doc)</code> into <code>menu.actions.onEvent</code>. Enforce can update a caption directly with <code>menu.actions.SetText(menu.document, &quot;task&quot;, &quot;Ready&quot;)</code>.</p>
+<p>Expose only explicitly checked operations. A script cannot look up arbitrary engine methods. Use trusted menu sources and validate gameplay requests on the server. A synchronous reply cannot wait for a server round trip. Use a deferred request for that case.</p>
+<h2 id="deferred-replies-and-promises">Deferred replies and promises</h2>
+<pre><code class="language-js">const teams = [{name: &quot;Medical&quot;, open: true}, {name: &quot;Rescue&quot;, open: false}];
+const available = teams.filter(team =&gt; team.open).map(team =&gt; team.name);
+const preview = index =&gt; {
+  const role = available[index];
+  game.callAsync(&quot;preview&quot;, role)
+    .then(message =&gt; ui.setText(&quot;task&quot;, role + &quot; / &quot; + message))
+    .catch(reason =&gt; ui.setText(&quot;task&quot;, reason));
+};
+</code></pre>
+<p>Call <code>preview(0)</code> from a button. The example above works with the synchronous preview handler in Demo.c. To reply later, register a handler like this on the menu's <code>onNative</code> invoker.</p>
+<pre><code class="language-c">void OnNative(NWM_NativeCall request, NWM_Document doc)
+{
+ if (request.name != &quot;preview&quot; || request.args.Count() != 1) return;
+ if (request.Defer())
+  GetGame().GetCallqueue().CallLater(FinishPreview,100,false,request);
+}
+
+void FinishPreview(NWM_NativeCall request)
+{
+ request.Reply(&quot;Preview ready for &quot;+request.args[0]);
+}
+</code></pre>
+<p>Call <code>request.Reject(reason)</code> on failure. The first reply wins. An unhandled call rejects automatically. Deferred requests have no automatic timeout, so always finish them. Closing the menu discards pending callbacks and ignores late replies. Any underlying server work continues independently.</p>
+<ul>
+<li>Dense arrays support indexed reads and writes, append at length, <code>length</code>, <code>push</code>, <code>pop</code>, <code>join</code>, <code>map</code>, <code>filter</code> and <code>forEach</code>. Iteration callbacks receive the element, index and array.</li>
+<li>Plain objects support explicit key/value pairs, nested values, dot and bracket reads and writes. Use strings or numbers at the native boundary. The bridge does not serialize collections.</li>
+<li>Arrows capture lexical variables. Use <code>x =&gt; x + 1</code>, <code>(x, y) =&gt; { return x + y; }</code> or <code>() =&gt; ({ready: true})</code>.</li>
+<li><code>new Promise((resolve, reject) =&gt; { ... })</code> runs the executor immediately. <code>Promise.resolve</code>, <code>Promise.reject</code>, <code>.then(success, failure)</code> and <code>.catch(failure)</code> support chaining and returned promises. Handlers run through the game call queue after the current script. This timing differs from browser microtasks.</li>
+</ul>
+<p>The interpreter supports initialized <code>let</code> and <code>const</code>, assignment statements, top-level named functions, parameters, return, braced if/else and while, quoted strings, integer literals, booleans, arithmetic, concatenation, comparisons, strict equality and short-circuit logic. Use semicolons between statements and <code>//</code> for comments. Legacy <code>setText</code>, <code>emit</code> and <code>close</code> remain available.</p>
+<h2 id="async-functions-classes-and-modules">Async functions, classes and modules</h2>
+<ul>
+<li>Use <code>async function</code>, async instance methods, or async arrows. In an async body use a direct statement such as <code>const result = await game.callAsync(&quot;delivery&quot;, name);</code> or <code>return await task;</code>. Up to 24 awaits per body are converted into promise continuations. For awaits inside loops, branches or larger expressions, move the operation to a separate async function and call it from a direct statement. Catch rejections with <code>.catch()</code> on the returned promise.</li>
+<li><code>Promise.all([a, b])</code> accepts a dense array of promises or plain values. Results retain input order and the first rejection rejects the group.</li>
+<li>Classes support constructors, <code>new</code>, instance methods and instance fields assigned through <code>this</code>. Methods are bound per instance. There are no prototypes, inheritance or static methods.</li>
+<li>Place sibling JavaScript files in <code>example/</code> and use named imports such as <code>import { Driver as Player } from './fleet.js';</code>. Pack.ps1 bundles these files alongside menu.js. The interpreter loads each requested module once per menu in its own scope. Export constants, functions and classes. Import paths match bundled names exactly. No default imports, circular dependencies, remote scripts or dynamic imports are supported. The maximum dependency depth is 16.</li>
+</ul>
+<p>This is a JavaScript subset. Numeric operations use Enforce floats and division by zero fails. There is no finally, browser DOM or JavaScript timer API. Each source is capped at 32,768 bytes and 4,096 tokens. Execution stops after 2,048 syntax node evaluations or 48 nested evaluations per invocation. Earlier changes persist on error. Each menu allows up to 1,024 heap entries, 256 elements per collection, 64 outstanding native requests and 256 queued reactions. Each queue drain shares an evaluation budget and drops excess jobs.</p>
+<h2 id="integration-recipes">Integration recipes</h2>
+<p>These snippets assume that your menu defines labels with IDs <code>summary</code> and <code>status</code> and registers any named Enforce operations. They illustrate how to extend the framework. No live inventory or banking backend ships with Harbor.</p>
+<h3 id="inventory">Inventory</h3>
+<p>Compute a visible total from local items. For a real inventory, obtain the quantities from your game code.</p>
+<pre><code class="language-js">const cargo = [{name: &quot;Crate&quot;, qty: 2}, {name: &quot;Parcel&quot;, qty: 4}];
+let total = 0;
+cargo.forEach(item =&gt; { total = total + item.qty; });
+ui.setText(&quot;summary&quot;, &quot;Items &quot; + total);
+</code></pre>
+<h3 id="banking">Banking</h3>
+<p>Bind a refresh button to <code>refresh()</code>. A native handler for <code>balance</code> must provide a display string. If there is no handler, the error path updates the status.</p>
+<pre><code class="language-js">function refresh() {
+  game.callAsync(&quot;balance&quot;)
+    .then(amount =&gt; ui.setText(&quot;status&quot;, amount))
+    .catch(reason =&gt; ui.setText(&quot;status&quot;, &quot;Balance unavailable&quot;));
+}
+</code></pre>
+<h3 id="vehicle-dealership">Vehicle dealership</h3>
+<p>Pass a vehicle ID to a registered operation. The server should determine eligibility, price and ownership from its own state. Never treat client wallet values or displayed prices as authorization.</p>
+<pre><code class="language-js">function requestQuote() {
+  game.callAsync(&quot;vehicleQuote&quot;, &quot;flatbed&quot;)
+    .then(quote =&gt; ui.setText(&quot;summary&quot;, quote))
+    .catch(reason =&gt; ui.setText(&quot;status&quot;, &quot;Quote unavailable&quot;));
+}
+</code></pre>
+<h2 id="verification">Verification</h2>
+<p>Run this from the repository root with the test client closed.</p>
+<pre><code class="language-powershell">.\WebMenus\Play.ps1 -Smoke
+</code></pre>
+<p>The launcher stages a separate diagnostic build, checks the guide's example, parser, native widgets, event dispatch, async behavior and Harbor payout, then stops only its own test process. Read the latest <code>console.log</code> under <code>.local/NWMtest/client/logs</code>. Showcase logs are under <code>.local/HarborDemo/client/logs</code>.</p>
+<p>Before a release, manually exercise F7, hover, press-and-drag cancellation, close and reopen, and text fit at multiple resolutions. Test one consuming add-on against the packaged dependency. The browser preview cannot verify engine input, native fonts or Workshop packaging.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F7 does nothing</td>
+<td>Confirm the demo is enabled, close other menus and leave the editor. Look for conflicting F7 bindings in other mods.</td>
+</tr>
+<tr>
+<td>Menu preset missing</td>
+<td>Rebuild the resource database with Play.ps1. Verify the menu preset, layout and their metadata files are present.</td>
+</tr>
+<tr>
+<td>Invalid menu source</td>
+<td>Check one root, balanced tags, double-quoted attributes, duplicate IDs and CSS braces. Reduce to the counter example.</td>
+</tr>
+<tr>
+<td>Script failed or Click failed</td>
+<td>Check the game log for <code>[NWM]</code> and inspect <code>actions.lastError</code> after a failed Run. Token numbers refer to parsed tokens, not line numbers.</td>
+</tr>
+<tr>
+<td>Unknown text element</td>
+<td>Check casing and ensure the target ID belongs to a leaf.</td>
+</tr>
+<tr>
+<td>Missing or cyclic module</td>
+<td>Check exact sibling names, remove dependency cycles and run Pack.ps1 again.</td>
+</tr>
+<tr>
+<td>Unregistered native call</td>
+<td>Register the callback before invoking it. For startup calls use the two-step initialization above.</td>
+</tr>
+<tr>
+<td>A promise never finishes</td>
+<td>Check every deferred path calls Reply or Reject. Menu close discards pending callbacks.</td>
+</tr>
+<tr>
+<td>Script execution limit</td>
+<td>Split large handlers, bound loops and reduce repeated rendering. Earlier side effects persist.</td>
+</tr>
+<tr>
+<td>Browser and game differ</td>
+<td>Check the compatibility table. Browser CSS and JavaScript support exceed the game subset.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="workshop-release">Workshop release</h2>
+<p><strong>Release scope.</strong> The publishable project is <a href="NativeWebMenus/addon.gproj">NativeWebMenus/addon.gproj</a>. The repository, preview site, tests, launchers and local profiles stay outside the shipping folder. The included demo adds an F7 binding. Decide whether to ship it before preparing the listing. Removing it changes the player instructions and requires retesting.</p>
+<ol>
+<li><strong>Prepare the build.</strong> Run Pack.ps1, then the verification steps above. Check that the project GUID is <code>BC51783E9017C0D2</code> and that test-only scripts were not copied into <code>NativeWebMenus/</code>.</li>
+<li><strong>Prepare the listing.</strong> Review the <a href="WORKSHOP.md">Workshop copy</a>. Choose a license, release version and visibility. Use actual in-game captures for the preview and screenshots. Keep each JPG or PNG at or below 2 MB. If using a custom license include its full text in <code>license.txt</code> at the add-on root.</li>
+<li><strong>Review in Workbench.</strong> Open this project, link the publishing account and choose <strong>Workbench → Publish Project</strong>. Verify the author, description, dependencies, images, license and release notes. Stop before submitting until the owner approves publication.</li>
+<li><strong>After publication.</strong> Verify the installed Workshop build with the local source copy disabled. Confirm the GUID resolves as a dependency and the advertised controls work. Record the listing URL and release version in the source documentation.</li>
+</ol>
+<p>See Bohemia's <a href="https://community.bistudio.com/wiki/Arma_Reforger%3APublishing_Process">Mod Publishing Process</a> for the current Workbench submission and update steps.</p>
+<h2 id="maintaining-the-guide">Maintaining the guide</h2>
+<p>Edit <a href="README.md">README.md</a> and <a href="Guide.template.html">Guide.template.html</a>. Run <code>.\WebMenus\Build-Docs.ps1</code> with PowerShell 7 to regenerate Guide.html and the downloadable first-menu class. The first HTML, CSS and JavaScript code blocks under Your first menu are the tutorial source. Ship the source folder alongside the guide if readers need the linked project files. The add-on itself has no documentation build dependency.</p>
+</article></main></div>
+<template id="mast"><div class="hero"><div class="eyebrow">Arma Reforger &nbsp; / &nbsp; Developer guide</div><svg viewBox="450 0 646 174" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><polygon fill="#ffcb82" points="837 72 835 85 830 97 823 107 813 114 801 119 788 121 775 119 764 114 753 107 746 97 741 85 739 72 741 59 746 48 753 37 764 30 775 25 788 23 801 25 813 30 823 37 830 47 835 59"/><polygon fill="#f6ffff" points="587 45 662 45 662 48 587 48"/><polygon fill="#f6ffff" points="876 30 918 30 918 33 876 33"/><polygon fill="#f6ffff" points="692 66 716 66 716 69 692 69"/><polygon fill="#f6ffff" points="617 50 709 50 709 53 617 53"/><polygon fill="#f6ffff" points="994 34 1064 34 1064 37 994 37"/><polygon fill="#154754" points="721 30 727 34 725 36 719 32"/><polygon fill="#154754" points="725 34 732 29 734 31 727 36"/><polygon fill="#154754" points="744 22 750 26 748 28 742 24"/><polygon fill="#154754" points="748 26 755 21 757 23 750 28"/><polygon fill="#154754" points="698 39 704 43 702 45 696 41"/><polygon fill="#154754" points="702 43 709 38 711 40 704 45"/><polygon fill="#154754" points="1017 57 1023 61 1021 63 1015 59"/><polygon fill="#154754" points="1021 61 1028 56 1030 58 1023 63"/><polygon fill="#9ccfce" points="490 119 543 96 543 125 490 125"/><polygon fill="#9ccfce" points="543 96 611 84 611 125 543 125"/><polygon fill="#9ccfce" points="611 84 694 107 694 125 611 125"/><polygon fill="#9ccfce" points="694 107 761 118 761 125 694 125"/><polygon fill="#9ccfce" points="761 118 872 90 872 125 761 125"/><polygon fill="#9ccfce" points="872 90 933 77 933 125 872 125"/><polygon fill="#9ccfce" points="933 77 1001 102 1001 125 933 125"/><polygon fill="#9ccfce" points="1001 102 1096 67 1096 125 1001 125"/><polygon fill="#67afae" points="544 121 636 98 636 126 544 126"/><polygon fill="#67afae" points="636 98 723 117 723 126 636 126"/><polygon fill="#67afae" points="723 117 831 120 831 126 723 126"/><polygon fill="#67afae" points="831 120 938 90 938 126 831 126"/><polygon fill="#67afae" points="938 90 1002 100 1002 126 938 126"/><polygon fill="#67afae" points="1002 100 1096 78 1096 126 1002 126"/><polygon fill="#66c6c9" points="449 124 1096 120 1076 174 538 174"/><polygon fill="#289ea8" points="518 154 946 132 1070 174 552 174"/><polygon fill="#d4eeed" points="430 105 596 174 430 174"/><polygon fill="#e2fffa" points="588 135 688 135 688 137 588 137"/><polygon fill="#e2fffa" points="642 161 704 161 704 163 642 163"/><polygon fill="#e2fffa" points="800 137 830 137 830 139 800 139"/><polygon fill="#e2fffa" points="750 142 806 142 806 144 750 144"/><polygon fill="#e2fffa" points="779 151 801 151 801 153 779 153"/><polygon fill="#e2fffa" points="543 128 595 128 595 130 543 130"/><polygon fill="#e2fffa" points="627 146 658 146 658 148 627 148"/><polygon fill="#e2fffa" points="759 158 780 158 780 160 759 160"/><polygon fill="#e2fffa" points="615 170 692 170 692 172 615 172"/><polygon fill="#154754" points="673 140 715 140 706 147 683 147"/><polygon fill="#ffffff" points="696 106 696 137 677 137"/><polygon fill="#f89859" points="700 115 713 137 700 137"/><polygon fill="#1c6870" points="809 173 835 145 835 174 809 174"/><polygon fill="#1c6870" points="835 145 870 132 870 174 835 174"/><polygon fill="#1c6870" points="870 132 906 92 906 174 870 174"/><polygon fill="#1c6870" points="906 92 957 96 957 174 906 174"/><polygon fill="#1c6870" points="957 96 1006 109 1006 174 957 174"/><polygon fill="#1c6870" points="1006 109 1062 91 1062 174 1006 174"/><polygon fill="#1c6870" points="1062 91 1078 110 1078 174 1062 174"/><polygon fill="#41987c" points="843 131 891 100 891 131 843 131"/><polygon fill="#41987c" points="891 100 917 93 917 131 891 131"/><polygon fill="#41987c" points="917 93 949 96 949 131 917 131"/><polygon fill="#41987c" points="949 96 997 102 997 131 949 131"/><polygon fill="#41987c" points="997 102 1054 83 1054 131 997 131"/><polygon fill="#41987c" points="1054 83 1096 68 1096 131 1054 131"/><polygon fill="#15585b" points="882 106 889 74 896 106"/><polygon fill="#15585b" points="967 103 974 69 981 103"/><polygon fill="#15585b" points="982 108 989 81 996 108"/><polygon fill="#15585b" points="1047 95 1054 46 1061 95"/><polygon fill="#15585b" points="1061 94 1068 28 1075 94"/><polygon fill="#15585b" points="1077 91 1084 39 1091 91"/><polygon fill="#15585b" points="1014 115 1021 83 1028 115"/><polygon fill="#15585b" points="866 118 873 88 880 118"/><polygon fill="#fff7de" points="913 98 920 44 935 44 943 98"/><polygon fill="#f4ccac" points="932 44 935 44 943 98 935 98"/><polygon fill="#ef754d" points="918 57 937 57 939 69 917 69"/><polygon fill="#154754" points="915 41 940 41 940 46 915 46"/><polygon fill="#154754" points="920 27 935 27 935 42 920 42"/><polygon fill="#ffdc89" points="923 30 931 30 931 40 923 40"/><polygon fill="#ef754d" points="916 27 928 18 939 27"/><polygon fill="#154754" points="927 12 929 12 929 21 927 21"/><polygon fill="#154754" points="924 81 930 81 930 97 924 97"/><polygon fill="#fff2d6" points="946 92 974 92 974 105 946 105"/><polygon fill="#ef754d" points="943 92 951 83 970 83 976 92"/><polygon fill="#154754" points="954 97 959 97 959 105 954 105"/><polygon fill="#154754" points="964 96 968 96 968 100 964 100"/><polygon fill="#fff2d6" points="991 106 1019 106 1019 119 991 119"/><polygon fill="#ef754d" points="988 106 996 97 1015 97 1021 106"/><polygon fill="#154754" points="999 111 1004 111 1004 119 999 119"/><polygon fill="#154754" points="1009 110 1013 110 1013 114 1009 114"/><polygon fill="#fff2d6" points="866 116 894 116 894 129 866 129"/><polygon fill="#ef754d" points="863 116 871 107 890 107 896 116"/><polygon fill="#154754" points="874 121 879 121 879 129 874 129"/><polygon fill="#154754" points="884 120 888 120 888 124 884 124"/><polygon fill="#0f4954" points="886 174 928 129 928 174 886 174"/><polygon fill="#0f4954" points="928 129 993 137 993 174 928 174"/><polygon fill="#0f4954" points="993 137 1044 106 1044 174 993 174"/><polygon fill="#0f4954" points="1044 106 1078 118 1078 174 1044 174"/><polygon fill="#103b3d" points="983 156 1044 109 1044 156 983 156"/><polygon fill="#103b3d" points="1044 109 1096 90 1096 156 1044 156"/><polygon fill="#103b3d" points="1010 134 1096 130 1096 157 1090 169 1078 174 1010 174"/></svg></div></template>
+<template id="demo"><h2 id="playground">Playground</h2>
+<p>Edit the counter and choose Run. This sandbox uses browser JavaScript, a small UI shim and sample data. Only run code you trust. Changes stay in this tab and do not update the mod.</p>
+<div id="lab"><div id="editor"><button aria-pressed="true">HTML</button><button aria-pressed="false">CSS</button><button aria-pressed="false">JS</button><textarea spellcheck="false" aria-label="Example source"></textarea></div><iframe title="Counter preview" sandbox="allow-scripts"></iframe></div>
+<div class="toolbar"><button class="primary" id="run">Run example</button><button class="quiet" id="reset">Reset</button><span id="output" role="status"></span></div></template>
+<script>
+const $=s=>document.querySelector(s);
+const title=$('h1');title.before($('#mast').content.cloneNode(true));$('.hero').append(title);
+$('#harbor-walkthrough').before($('#demo').content.cloneNode(true));
+const selfLink=$('article a[href="Guide.html"]');
+selfLink.href='#playground';selfLink.textContent='Try the playground';
+const initial=['html','css','js'].map(key=>$('pre code.language-'+key).textContent.trim());
+let files=[...initial],selected=0;
+const editor=$('#editor textarea'),tabs=[...document.querySelectorAll('#editor button')];
+function switchTo(index){selected=index;editor.value=files[index];tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===index))}
+tabs.forEach((t,i)=>t.onclick=()=>switchTo(i));editor.oninput=()=>files[selected]=editor.value;
+function run(){
+ const [html,css,js]=files;
+ const safeHead='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">';
+ const bridge="const ui={setText:(id,v)=>document.getElementById(id).textContent=v,getText:id=>document.getElementById(id).textContent,active:(id,v)=>document.getElementById(id).classList.toggle('selected',v),close:()=>document.body.textContent='Closed. Run the example to reopen.'};";
+ $('iframe').srcdoc=safeHead+'<style>*{box-sizing:border-box;margin:0;border:0;font:inherit}body{padding:12px;display:grid;place-items:center;min-height:96vh;font:18px Segoe UI,sans-serif;color:#194247}main,div,section{display:flex;flex-direction:column;max-width:100%}button{cursor:pointer}button:hover{background:var(--hover)!important}.selected{background:var(--active)}'+css+'</style><body>'+html+'<script>window.onerror=(m)=>{document.body.textContent=m};'+bridge+'<\/script><script>'+js+'<\/script>';
+ $('#output').textContent='Browser preview updated';
+}
+$('#run').onclick=run;$('#reset').onclick=()=>{files=[...initial];switchTo(0);run()};switchTo(0);run();
+for(const table of document.querySelectorAll('table')){const wrap=document.createElement('div');wrap.className='scroll';table.before(wrap);wrap.append(table)}
+for(const pre of document.querySelectorAll('pre')){
+ const bar=document.createElement('div'),btn=document.createElement('button');bar.className='bar';bar.textContent=pre.firstElementChild.className.replace('language-','');btn.textContent='Copy';
+ btn.onclick=async()=>{try{await navigator.clipboard.writeText(pre.innerText);btn.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='Press Ctrl+C'}setTimeout(()=>btn.textContent='Copy',2200)};
+ bar.append(btn);pre.before(bar)
+}
+const groups={'start-here':'Get started','html-and-events':'Reference','integration-recipes':'Examples and release'};
+const sections=[...document.querySelectorAll('article h2')].map(h=>{
+ if(groups[h.id]){const b=document.createElement('b');b.textContent=groups[h.id];$('nav').append(b)}
+ const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;$('nav').append(a);
+ let content=h.textContent;for(let n=h.nextElementSibling;n&&n.tagName!=='H2';n=n.nextElementSibling)content+=' '+n.textContent;
+ return {a,h,content:content.toLowerCase()}
+});
+function sidebar(open){$('#sidebar').classList.toggle('open',open);$('#toggle').setAttribute('aria-expanded',open)}
+$('#toggle').onclick=()=>sidebar(!$('#sidebar').classList.contains('open'));
+$('nav').onclick=e=>{if(e.target.closest('a'))sidebar(false)};
+const search=$('#search');
+search.oninput=()=>{const query=search.value.trim().toLowerCase();let count=0;for(const s of sections){s.a.hidden=!s.content.includes(query);if(!s.a.hidden)count++}document.querySelectorAll('nav b').forEach(b=>b.hidden=!!query);$('#result').textContent=query?count+' matching sections':''};
+search.onkeydown=e=>{if(e.key==='Enter')sections.find(s=>!s.a.hidden)?.a.click()};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['TEXTAREA','INPUT'].includes(e.target.tagName)){e.preventDefault();sidebar(true);search.focus()}if(e.key==='Escape'){sidebar(false);search.value='';search.oninput();search.blur()}});
+function mark(){const visible=sections.filter(s=>s.h.getBoundingClientRect().top<=115).pop()||sections[0];sections.forEach(s=>s.a.classList.toggle('active',s===visible))}
+addEventListener('scroll',mark,{passive:true});mark();
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script></body></html>
+
