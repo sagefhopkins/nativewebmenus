@@ -36,7 +36,7 @@ The showcase opens Harbor automatically on Everon. For a regular session run `.\
 | [Pack.ps1](Pack.ps1) | Regenerates `Example.c`, `Art.c` and `Harbor.html` from the sample |
 | [Play.ps1](Play.ps1) | Packs the sample, rebuilds the Workbench resource database and launches a diagnostic client |
 
-Edit the sources under `example/`. Running `.\WebMenus\Pack.ps1` overwrites generated files. Relaunch the client after a change. The browser template is specific to Harbor and its fleet module. The native module packer also includes other sibling JavaScript files.
+Edit the sources under `example/`. Running `.\WebMenus\Pack.ps1` overwrites generated files. Relaunch the client after a change. The browser template is specific to Harbor and its fleet module. The native module packer also includes other sibling JavaScript files. For PNG or JPEG changes, follow [Images and backgrounds](#images-and-backgrounds) before packing.
 
 ## Your first menu
 
@@ -106,7 +106,7 @@ The sample does not spawn vehicles, perform server transactions or connect to a 
 | `class="row stat"` | Space-separated names, matched separately by class selectors |
 | `onclick="buy('van')"` | Use double quotes outside and single quotes for strings inside. Move comparisons containing angle brackets into a named function. |
 
-Tags act as selector names. There are no built-in browser controls, links or default heading styles. Use one root, matching closing tags and only the three attributes above. Keep text inside leaves. Mixed text and child nodes, HTML comments, entities, self-closing tags, inline styles and script tags are unsupported. The parser accepts up to 24 nested levels and 256 paired elements.
+Tags act as selector names. There are no built-in browser controls, links or default heading styles. Use one root, matching closing tags and the attributes above. Images also accept `src` and `alt`. Keep text inside leaves. Mixed text and child nodes, HTML comments, entities, self-closing tags other than `img`, inline styles and script tags are unsupported. The parser accepts up to 24 nested levels and 256 paired elements.
 
 ## CSS reference
 
@@ -122,9 +122,103 @@ Use one selector per rule. IDs outrank classes, which outrank tag names. Later r
 | `text-align` | Left by default. `center` centers a leaf caption. |
 | `border-radius` | Integer corner radius limited to half the shorter side |
 | `--hover`, `--active` | Six-digit hex background colors. Set a base background on the clickable leaf. Active takes priority over hover. |
+| `background-image`, `background-size`, `object-fit` | [Packaged images](#images-and-backgrounds), centered cover or contain, or stretch to fill |
 | `--art` | A named image from the generated polygon catalog, for example `--art: coast`. Each art line contains a name, six hex digits without a hash and x/y pairs. |
 
 For a 360-unit row with 20 units of padding and a 12-unit gap, two 154-unit children fit exactly. Text changes do not reflow the layout. Allow room for the longest label. Unsupported properties are ignored. There is no automatic wrapping, scrolling, percentage sizing, media query support, grid or general flexbox layout.
+
+## Images and backgrounds
+
+Harbor's logo is a PNG, the coastline is a CSS background, and Garage switches between four crops of a single JPEG. Try [Harbor](Harbor.html) → **Garage** → **View** on different vehicles, then return to Overview. The game uses Workbench textures. The browser demo embeds all three source images and makes no remote image requests.
+
+### Import a local image
+
+1. Put a PNG, JPG or JPEG in `example/images/`. Use a unique filename stem made of letters, digits, underscores and hyphens. Keep each side at or below 4096 pixels. Use PNG for transparency.
+2. From PowerShell 7 on Windows run the following commands from the repository root. For another Steam library pass `-SteamCommon` to the importer and launcher.
+3. Reference the original filename as `images/name.png` in the menu. Use exact casing. Give each image a width and height in CSS. The native layout does not derive its size from the texture.
+
+```powershell
+.\WebMenus\Import-Images.ps1
+.\WebMenus\Pack.ps1
+.\WebMenus\Play.ps1 -Showcase
+```
+
+[Import-Images.ps1](Import-Images.ps1) stages a Workbench plugin outside the shipping project. It converts JPEGs to PNG for import, registers UI textures and preserves existing GUIDs when rebuilding. The plugin runs once per source image. Pack.ps1 reads the generated metadata and creates [ImageCatalog.c](NativeWebMenus/Scripts/Game/NWM/ImageCatalog.c). Commit the source files, catalog.json, the generated texture sources, EDDS files, metadata and catalog together. If an asset is retired, check for references and remove obsolete generated files manually. These are authoring steps. Players only install the packaged add-on.
+
+### Markup and styling
+
+```html
+<section class="banner">
+  <img id="brand" src="images/logo.png" alt="Harbor">
+  <h2>Harbor dispatch</h2>
+</section>
+```
+
+```css
+.banner { width: 548px; height: 110px; padding: 12px; background-image: url("images/coast.png"); background-size: cover; }
+#brand { width: 40px; height: 40px; object-fit: contain; }
+```
+
+- `img` is a void element. Use `<img ...>` or `<img ... />` without a closing tag. The optional `alt` caption appears when no image is available. A missing replacement keeps the last good texture.
+- `object-fit` sizes the foreground. `background-size` sizes the CSS background. Both support centered `cover` (crop edges), `contain` (show the full image) and `fill` (stretch, the default). Cropping is rectangular. Radius rounds the color fill only. Bake transparent corners into the PNG if needed.
+- `ui.setImage(id, path)` targets an image. `ui.setBackgroundImage(id, path)` works on any mounted element. Pass an empty string to clear a layer. A failed load returns false. A missing ID raises a script error. Click handlers still belong to the element.
+- Mods that depend on the framework can reference their own imported resources directly using the full Workbench resource name. This avoids editing the framework's catalog. Keep the supplying add-on in the dependency list.
+
+### Vehicle sprites
+
+In the [playground](Guide.html#playground) choose **Vehicle images**. This example cycles through four frames of [fleet.jpg](example/images/fleet.jpg). The suffix is `#x,y,width,height` in **source pixels** measured from the upper left of the imported texture. Use nonnegative integer offsets and positive dimensions entirely inside the texture.
+
+```html
+<main>
+  <img id="van" alt="Fleet">
+  <button onclick="nextVehicle()">Next vehicle</button>
+</main>
+```
+
+```css
+main { width: 312px; padding: 12px; gap: 12px; background-color: #d4eeed; border-radius: 12px; }
+#van { width: 288px; height: 72px; object-fit: contain; }
+button { height: 44px; text-align: center; background-color: #10675c; color: #ffffff; border-radius: 8px; }
+```
+
+```js
+let frame = 0;
+function nextVehicle() {
+  ui.setImage("van", "images/fleet.jpg#0," + frame * 256 + ",1024,256");
+  frame = frame + 1;
+  if (frame === 4) { frame = 0; }
+}
+nextVehicle();
+```
+
+The playground supports the bundled logo, coast and fleet through the two image methods. Its sandbox blocks external image requests. Use the game to test Workbench resource names, native image sets and the exact visual result.
+
+### Reforger resources and image sets
+
+Use an EDDS resource directly or append a named entry to an image set. The runtime calls [ImageWidget.LoadImageTexture or LoadImageFromSet](https://community.bistudio.com/wikidata/external-data/arma-reforger/EnfusionScriptAPIPublic/interfaceImageWidget.html). These two base-game references were tested on PC.
+
+```html
+<img class="icon" src="{3262679C50EF4F01}UI/Textures/Icons/icons_wrapperUI.imageset#check" alt="OK">
+```
+
+```js
+ui.setImage("van", "{390AC136295B0088}UI/Imagesets/Commanding/Commanding_Icons-100_atlas.edds");
+```
+
+For a new asset in Workbench, see [Bohemia's texture import guide](https://community.bistudio.com/wiki/Arma_Reforger%3ATextures). Copy the actual resource name including braces. An image-set fragment selects a named entry. A texture fragment selects a pixel rectangle.
+
+### Remote sources
+
+**URLs are supported at build time only.** Use [Get-RemoteImage.ps1](Get-RemoteImage.ps1) for a trusted image you have permission to redistribute. Provide the expected SHA-256 from the asset owner. The tool requires HTTPS, rejects redirects and files above 8 MiB, verifies the content and refuses to overwrite an existing file. Use a new name, then run the normal import and packaging commands. Changes on the source server require a new build.
+
+```powershell
+# Supply a trusted URL and the expected hash before running.
+.\WebMenus\Get-RemoteImage.ps1 -Uri $imageUrl -Name "poster.jpg" -Sha256 $expectedHash
+.\WebMenus\Import-Images.ps1
+.\WebMenus\Pack.ps1
+```
+
+Reference `images/poster.jpg` in the menu. No URL or access token is needed on the client. The diagnostic client loaded a local JPEG and EDDS with local-storage mode but rejected raw PNG. The installed engine marked RestContext.FILE unsupported and documented BackendApi.OnDownloadFile as Workbench-only. This release deliberately rejects direct HTTP(S) and profile paths. For a live selection, have an Enforce handler return a packaged image key.
 
 ## Compatibility
 
@@ -133,6 +227,7 @@ For a 360-unit row with 20 units of padding and a 12-unit gap, two 154-unit chil
 | Native frames, text, polygon art and mouse interaction | Implemented |
 | Named imports, classes, promises and async functions | Subset described below |
 | Client-to-Enforce calls | Implemented through registered handlers |
+| PNG/JPEG source imports, EDDS, named sprites and sprite crops | Implemented. Remote sources must be imported before packaging. |
 | HTTP, `fetch()`, JSON parsing and custom web fonts | No built-in script API. The sample uses game fonts and local replies. |
 | Browser DOM, JavaScript timers and remote scripts | Unsupported |
 | Console and controller navigation | Unverified. The demo uses keyboard and mouse. |
@@ -171,6 +266,7 @@ void OnNative(NWM_NativeCall request, NWM_Document doc)
 | Script function | Effect |
 | --- | --- |
 | `ui.getText(id)`, `ui.setText(id, text)` | Read a caption or update a leaf widget |
+| `ui.setImage(id, path)`, `ui.setBackgroundImage(id, path)` | Replace a mounted image or background and return success. An empty path clears it. |
 | `ui.active(id, flag)` | Toggle the selected background of a mounted button using its `--active` color |
 | `ui.close()` | Close the menu and stop execution |
 | `game.getPlayerId()` | Read the local controller ID, or -1 if unavailable |
@@ -286,6 +382,7 @@ Before a release, manually exercise F7, hover, press-and-drag cancellation, clos
 | --- | --- |
 | F7 does nothing | Confirm the demo is enabled, close other menus and leave the editor. Look for conflicting F7 bindings in other mods. |
 | Menu preset missing | Rebuild the resource database with Play.ps1. Verify the menu preset, layout and their metadata files are present. |
+| Blank or stale image | Check filename case, the GUID, source bounds and the dimensions. Run Import-Images.ps1 then Pack.ps1. Review `.local/NWMImport/wb/logs` for conversion errors. |
 | Invalid menu source | Check one root, balanced tags, double-quoted attributes, duplicate IDs and CSS braces. Reduce to the counter example. |
 | Script failed or Click failed | Check the game log for `[NWM]` and inspect `actions.lastError` after a failed Run. Token numbers refer to parsed tokens, not line numbers. |
 | Unknown text element | Check casing and ensure the target ID belongs to a leaf. |
@@ -308,5 +405,4 @@ See Bohemia's [Mod Publishing Process](https://community.bistudio.com/wiki/Arma_
 
 ## Maintaining the guide
 
-Edit [README.md](README.md) and [Guide.template.html](Guide.template.html). Run `.\WebMenus\Build-Docs.ps1` with PowerShell 7 to regenerate Guide.html and the downloadable first-menu class. The first HTML, CSS and JavaScript code blocks under Your first menu are the tutorial source. Ship the source folder alongside the guide if readers need the linked project files. The add-on itself has no documentation build dependency.
-# nativewebmenus
+Edit [README.md](README.md) and [Guide.template.html](Guide.template.html). [BrowserImages.js](BrowserImages.js) supplies the browser image methods for both the guide and Harbor. Run `.\WebMenus\Build-Docs.ps1` with PowerShell 7 to regenerate Guide.html and the downloadable first-menu class. The first HTML, CSS and JavaScript code blocks under Your first menu are the tutorial source. Ship the source folder alongside the guide if readers need the linked project files. The add-on itself has no documentation build dependency.

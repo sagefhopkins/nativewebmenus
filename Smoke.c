@@ -111,7 +111,29 @@ modded class SCR_BaseGameMode
   menu.actions.Run(page,"close()");
   NWM_Menu board = NWM_Menu.Open(NWM_Example.html(),NWM_Example.css(),NWM_Example.js());
   if (!board || board.document.ids.Get("name0").label.GetText() != "Medical supplies") Print("[NWM] dashboard mount FAILED");
-  else board.Dismiss();
+  else
+  {
+   NWM_View photo = board.document.ids.Get("vehicle").view;
+   NWM_View logo = board.document.ids.Get("logo").view;
+   NWM_View hero = board.document.ids.Get("banner").view;
+   if (logo.foreground.picture && hero.backdrop && hero.backdrop.picture)
+    Print("[NWM] packaged images PASS");
+   else Print("[NWM] packaged images FAILED");
+   string check = "{3262679C50EF4F01}UI/Textures/Icons/icons_wrapperUI.imageset#check";
+   string sheet = "{390AC136295B0088}UI/Imagesets/Commanding/Commanding_Icons-100_atlas.edds";
+   NWM_Document sample = new NWM_Document();
+   if (sample.Parse("<main><img src=\"images/logo.png\" /></main>","main { background-image: url('"+check+"'); }") && NWM_Image.Unwrap(sample.root.style.Get("background-image")) == check && logo.SetImage(check,false) && logo.foreground.nativeWidth > 0 && logo.SetImage(sheet,false))
+    Print("[NWM] native resources PASS");
+   else Print("[NWM] native resources FAILED");
+   board.actions.Run(board.document,"go(2)");
+   board.actions.Run(board.document,"pick(2)");
+   if (photo.foreground.picture && photo.foreground.nativeWidth == 1024 && photo.foreground.nativeHeight == 256 && photo.foreground.source == "images/fleet.jpg#0,512,1024,256" && !hero.backdrop.picture && !photo.SetImage("images/fleet.jpg#0,900,1024,256",false) && !photo.SetImage("https://example.invalid/test.png",false) && photo.foreground.picture)
+    Print("[NWM] sprites PASS");
+   else Print("[NWM] sprites FAILED "+board.actions.lastError);
+   board.actions.Run(board.document,"go(0)");
+   if (!hero.backdrop.picture || photo.foreground.picture) Print("[NWM] restore FAILED");
+   board.Dismiss();
+  }
   NWM_Menu first = NWM_FirstMenu.Open();
   if (!first) { Print("[NWM] tutorial FAILED to open"); return; }
   NWM_Document counter = first.document;

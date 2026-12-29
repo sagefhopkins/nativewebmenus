@@ -1,6 +1,6 @@
 <main>
   <header class="row">
-    <i class="brand"></i>
+    <img id="logo" class="brand" src="images/logo.png" alt="H">
     <strong class="word">Harbor</strong>
     <button id="nav0" onclick="go(0)">Overview</button>
     <button id="nav1" onclick="go(1)">Contracts</button>
@@ -11,10 +11,13 @@
     <span class="profile">Sage Park</span>
     <button id="exit" onclick="ui.close()">Close</button>
   </header>
-  <section class="hero">
-    <span class="kicker">EVERON    /    LOCAL PREVIEW</span>
-    <h1 id="greeting">Welcome back, Sage</h1>
-    <p id="note">Pick a contract and take the scenic route.</p>
+  <section class="row hero" id="banner">
+    <div class="intro">
+      <span class="kicker">EVERON    /    LOCAL PREVIEW</span>
+      <h1 id="greeting">Welcome back, Sage</h1>
+      <p id="note">Pick a contract and take the scenic route.</p>
+    </div>
+    <img id="vehicle" alt="">
   </section>
   <div class="row stats">
     <div class="row stat"><i class="badge art0"></i><div class="metric"><p>Wallet balance</p><h3 id="metric0"></h3></div></div>

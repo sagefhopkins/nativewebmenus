@@ -73,6 +73,13 @@ class NWM_Runtime
    if (!host.SetText(page,Text(args[0]),Text(args[1]))) return Fail("Unknown text element");
    return "btrue";
   }
+  if ((name == "ui.setImage" || name == "ui.setBackgroundImage") && args.Count() == 2)
+  {
+   NWM_Node target = page.ids.Get(Text(args[0]));
+   if (!target) return Fail("Unknown image element");
+   if (!target.view) return "bfalse";
+   return Bool(target.view.SetImage(Text(args[1]),name == "ui.setBackgroundImage"));
+  }
   if (name == "ui.active" && args.Count() == 2)
   {
    NWM_Node targetNode = page.ids.Get(Text(args[0]));

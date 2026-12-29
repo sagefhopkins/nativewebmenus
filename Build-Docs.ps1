@@ -23,6 +23,13 @@ $scene = foreach ($line in Get-Content "$PSScriptRoot/example/art.txt") {
     $parts = $line.Split(' ',3)
     '<polygon fill="#' + $parts[1] + '" points="' + $parts[2] + '"/>'
 }
+$images = [ordered]@{}
+foreach ($file in 'logo.png','coast.png','fleet.jpg') {
+    $mime = if ($file.EndsWith('.png')) { 'png' } else { 'jpeg' }
+    $images["images/$file"] = "data:image/$mime;base64,"+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PSScriptRoot/example/images/$file"))
+}
+$bridge = (Get-Content -Raw "$PSScriptRoot/BrowserImages.js").Replace('@@IMAGES@@',($images | ConvertTo-Json -Compress))
 $template = Get-Content -Raw "$PSScriptRoot/Guide.template.html"
+$template = $template.Replace('@@BRIDGE@@',($bridge | ConvertTo-Json -Compress))
 $page = $template.Replace('@@CONTENT@@',$article).Replace('@@ART@@',($scene -join ''))
 Set-Content "$PSScriptRoot/Guide.html" -Value $page -Encoding utf8NoBOM

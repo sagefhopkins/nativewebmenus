@@ -38,6 +38,13 @@ function render() {
   const vehicle = fleet[driver.vehicle];
   const list = rows();
   const item = list[selection];
+  if (tab === 2) {
+    ui.setBackgroundImage("banner", "");
+    ui.setImage("vehicle", "images/fleet.jpg#0," + selection * 256 + ",1024,256");
+  } else {
+    ui.setImage("vehicle", "");
+    ui.setBackgroundImage("banner", "images/coast.png");
+  }
   text("greeting", titles[tab]);
   text("note", notice || tips[tab]);
   text("listTitle", lists[tab]);

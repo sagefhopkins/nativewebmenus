@@ -29,8 +29,9 @@ svg {position:absolute;inset:0;pointer-events:none;}
 <button hidden id="reopen" onclick="location.reload()">Open Harbor</button>
 @@HTML@@
 <script>
-const byId = id => document.getElementById(id);
+@@BRIDGE@@
 const ui = {
+  ...imageMethods,
   setText(id,value){ byId(id).textContent=value; },
   active(id,value){ byId(id).setAttribute('aria-pressed',String(value)); },
   close(){document.querySelector('main').hidden=true;byId('reopen').hidden=false;}
@@ -41,7 +42,7 @@ for (const line of `@@ART@@`.trim().split(/\r?\n/)){
   const [id,fill,...coords] = line.split(' ');
   art[id] = (art[id]||'') + '<polygon fill="#'+fill+'" points="'+coords.join(' ')+'"/>';
 }
-for (const node of document.querySelectorAll('i,.hero')) {
+for (const node of document.querySelectorAll('i')) {
   const id = getComputedStyle(node).getPropertyValue('--art').trim();
   node.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="100%" height="100%">'+art[id]+'</svg>');
 }

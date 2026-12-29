@@ -20,9 +20,9 @@ main{min-width:0;padding:36px 0 120px}article{max-width:870px}h1,h2,h3{line-heig
 <main><article>@@CONTENT@@</article></main></div>
 <template id="mast"><div class="hero"><div class="eyebrow">Arma Reforger &nbsp; / &nbsp; Developer guide</div><svg viewBox="450 0 646 174" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">@@ART@@</svg></div></template>
 <template id="demo"><h2 id="playground">Playground</h2>
-<p>Edit the counter and choose Run. This sandbox uses browser JavaScript, a small UI shim and sample data. Only run code you trust. Changes stay in this tab and do not update the mod.</p>
+<p>Edit the counter or select Vehicle images. Run the example after each edit. This sandbox uses browser JavaScript, a small UI shim and sample data. Only run code you trust. Changes stay in this tab and do not update the mod.</p>
 <div id="lab"><div id="editor"><button aria-pressed="true">HTML</button><button aria-pressed="false">CSS</button><button aria-pressed="false">JS</button><textarea spellcheck="false" aria-label="Example source"></textarea></div><iframe title="Counter preview" sandbox="allow-scripts"></iframe></div>
-<div class="toolbar"><button class="primary" id="run">Run example</button><button class="quiet" id="reset">Reset</button><span id="output" role="status"></span></div></template>
+<div class="toolbar"><button class="primary" id="run">Run example</button><button class="quiet" id="preset">Vehicle images</button><button class="quiet" id="reset">Reset</button><span id="output" role="status"></span></div></template>
 <script>
 const $=s=>document.querySelector(s);
 const title=$('h1');title.before($('#mast').content.cloneNode(true));$('.hero').append(title);
@@ -30,18 +30,21 @@ $('#harbor-walkthrough').before($('#demo').content.cloneNode(true));
 const selfLink=$('article a[href="Guide.html"]');
 selfLink.href='#playground';selfLink.textContent='Try the playground';
 const initial=['html','css','js'].map(key=>$('pre code.language-'+key).textContent.trim());
+const imageSample=['html','css','js'].map(key=>[...document.querySelectorAll('pre code.language-'+key)].find(el=>$('#vehicle-sprites').compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING).textContent.trim());
+let current=initial;
 let files=[...initial],selected=0;
 const editor=$('#editor textarea'),tabs=[...document.querySelectorAll('#editor button')];
 function switchTo(index){selected=index;editor.value=files[index];tabs.forEach((t,i)=>t.setAttribute('aria-pressed',i===index))}
 tabs.forEach((t,i)=>t.onclick=()=>switchTo(i));editor.oninput=()=>files[selected]=editor.value;
 function run(){
  const [html,css,js]=files;
- const safeHead='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">';
- const bridge="const ui={setText:(id,v)=>document.getElementById(id).textContent=v,getText:id=>document.getElementById(id).textContent,active:(id,v)=>document.getElementById(id).classList.toggle('selected',v),close:()=>document.body.textContent='Closed. Run the example to reopen.'};";
+ const safeHead='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">';
+ const bridge=@@BRIDGE@@+"const ui={...imageMethods,setText:(id,v)=>document.getElementById(id).textContent=v,getText:id=>document.getElementById(id).textContent,active:(id,v)=>document.getElementById(id).classList.toggle('selected',v),close:()=>document.body.textContent='Closed. Run the example to reopen.'};";
  $('iframe').srcdoc=safeHead+'<style>*{box-sizing:border-box;margin:0;border:0;font:inherit}body{padding:12px;display:grid;place-items:center;min-height:96vh;font:18px Segoe UI,sans-serif;color:#194247}main,div,section{display:flex;flex-direction:column;max-width:100%}button{cursor:pointer}button:hover{background:var(--hover)!important}.selected{background:var(--active)}'+css+'</style><body>'+html+'<script>window.onerror=(m)=>{document.body.textContent=m};'+bridge+'<\/script><script>'+js+'<\/script>';
  $('#output').textContent='Browser preview updated';
 }
-$('#run').onclick=run;$('#reset').onclick=()=>{files=[...initial];switchTo(0);run()};switchTo(0);run();
+$('#run').onclick=run;$('#preset').onclick=()=>{current=current===initial?imageSample:initial;$('#preset').textContent=current===initial?'Vehicle images':'Counter';$('#reset').click()};
+$('#reset').onclick=()=>{files=[...current];switchTo(0);run()};switchTo(0);run();
 for(const table of document.querySelectorAll('table')){const wrap=document.createElement('div');wrap.className='scroll';table.before(wrap);wrap.append(table)}
 for(const pre of document.querySelectorAll('pre')){
  const bar=document.createElement('div'),btn=document.createElement('button');bar.className='bar';bar.textContent=pre.firstElementChild.className.replace('language-','');btn.textContent='Copy';

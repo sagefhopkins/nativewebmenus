@@ -1,6 +1,6 @@
 class NWM_Node
 {
- string tag, id, classes, caption, click;
+ string tag, id, classes, caption, click, src, alt;
  ref array<ref NWM_Node> children = {};
  ref map<string,string> style = new map<string,string>();
  TextWidget label;
@@ -102,6 +102,25 @@ class NWM_Document
 
  protected bool Styles(string css)
  {
+  // A native ResourceName includes braces which would otherwise split a rule.
+  int scan = 0;
+  string prepared;
+  while (scan < css.Length())
+  {
+   string rest = css.Substring(scan,css.Length()-scan);
+   int pos = rest.IndexOf("url(");
+   if (pos < 0) { prepared += rest; break; }
+   int begin = scan+pos+4;
+   string suffix = css.Substring(begin,css.Length()-begin);
+   int end = suffix.IndexOf(")");
+   if (end < 0) return false;
+   string url = suffix.Substring(0,end);
+   url.Replace("{","[");
+   url.Replace("}","]");
+   prepared += rest.Substring(0,pos+4)+url+")";
+   scan = begin+end+1;
+  }
+  css = prepared;
   array<string> blocks = {};
   css.Split("}",blocks,true);
   foreach (string block : blocks)
@@ -118,10 +137,9 @@ class NWM_Document
    foreach (string field : fields)
    {
     if (field.Trim() == "") continue;
-    array<string> parts = {};
-    field.Split(":",parts,false);
-    if (parts.Count() != 2) return false;
-    rule.props.Set(parts[0].Trim(),parts[1].Trim());
+    int sep = field.IndexOf(":");
+    if (sep <= 0 || sep == field.Length()-1) return false;
+    rule.props.Set(field.Substring(0,sep).Trim(),field.Substring(sep+1,field.Length()-sep-1).Trim());
    }
    rules.Insert(rule);
   }
@@ -145,6 +163,8 @@ class NWM_Document
    string value = tokens[i+1];
    if (attr == "id=") node.id = value;
    else if (attr == "class=") node.classes = value;
+   else if (node.tag == "img" && attr == "src=") node.src = value;
+   else if (node.tag == "img" && attr == "alt=") node.alt = value;
    else if (attr == "onclick=") node.click = value;
    else return false;
   }
@@ -194,6 +214,8 @@ class NWM_Document
     stack.Remove(stack.Count()-1);
     continue;
    }
+   if (header.IndexOf("img ") == 0 && header.Substring(header.Length()-1,1) == "/")
+    header = header.Substring(0,header.Length()-1).Trim();
    if (stack.Count() >= 24) return false;
    NWM_Node node = new NWM_Node();
    if (!Attributes(node,header)) return false;
@@ -205,7 +227,12 @@ class NWM_Document
    }
    else if (root) return false;
    else root = node;
-   stack.Insert(node);
+   if (node.tag == "img")
+   {
+    if (tail != "") return false;
+    node.caption = node.alt;
+   }
+   else stack.Insert(node);
   }
   if (!root || !stack.IsEmpty()) return false;
   root.Measure(560,18,0xFFFFFFFF);

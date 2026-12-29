@@ -8,6 +8,23 @@ class NWM_View : ScriptedWidgetEventHandler
  NWM_Menu menu;
  NWM_Node node;
  CanvasWidget canvas;
+ Widget frame;
+ ref NWM_Image foreground;
+ ref NWM_Image backdrop;
+
+ bool SetImage(string path, bool background)
+ {
+  if (background)
+  {
+   if (!backdrop) backdrop = new NWM_Image();
+   return backdrop.Load(frame,node,path,true);
+  }
+  if (node.tag != "img") return false;
+  if (!foreground) foreground = new NWM_Image();
+  bool loaded = foreground.Load(frame,node,path,false);
+  if (node.label) node.label.SetVisible(!foreground.picture && node.alt != "");
+  return loaded;
+ }
  ref array<ref CanvasWidgetCommand> commands = {};
  bool pressed;
 
@@ -156,7 +173,7 @@ class NWM_Menu : ChimeraMenuBase
  {
   WorkspaceWidget ws = GetGame().GetWorkspace();
   int flags = WidgetFlags.VISIBLE | WidgetFlags.IGNORE_CURSOR;
-  Widget frame = ws.CreateWidget(WidgetType.FrameWidgetTypeID,WidgetFlags.VISIBLE,Color.White,1,parent);
+  Widget frame = ws.CreateWidget(WidgetType.FrameWidgetTypeID,WidgetFlags.VISIBLE,Color.White,3,parent);
   FrameSlot.SetSize(frame,node.width,node.height);
   if (node == document.root)
   {
@@ -168,6 +185,7 @@ class NWM_Menu : ChimeraMenuBase
   NWM_View view = new NWM_View();
   view.menu = this;
   view.node = node;
+  view.frame = frame;
   node.view = view;
   views.Insert(view);
   if (node.fill != 0 || node.hover != 0 || node.style.Contains("--art"))
@@ -190,6 +208,9 @@ class NWM_Menu : ChimeraMenuBase
    node.label.SetMinFontSize(10);
    node.Caption(node.caption);
   }
+  string backdrop = NWM_Image.Unwrap(node.style.Get("background-image"));
+  if (backdrop != "" && !view.SetImage(backdrop,true)) Print("[NWM] Background image unavailable on "+node.id,LogLevel.WARNING);
+  if (node.tag == "img" && !view.SetImage(node.src,false)) Print("[NWM] Image unavailable on "+node.id,LogLevel.WARNING);
   if (node.click != "")
   {
    frame.ClearFlags(WidgetFlags.IGNORE_CURSOR);

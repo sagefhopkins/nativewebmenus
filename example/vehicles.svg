@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="1024" height="1024">
+<defs>
+ <g id="wheel">
+  <circle r="16" fill="#132e3a"/><circle r="12" fill="#344c54"/><circle r="9" fill="#f0e8d7"/>
+  <circle r="6.6" fill="#a7b8b5"/><circle r="3.5" fill="#264350"/>
+  <path stroke="#54666a" stroke-width="2" d="M0-6v2M0 4v2M-6 0h2M4 0h2"/>
+ </g>
+ <g id="scenery">
+  <rect width="480" height="120" fill="#d4eeed"/>
+  <circle cx="365" cy="49" r="33" fill="#faca79"/>
+  <path fill="#b2deda" d="M38 84 126 45 220 78 290 43 415 83Z"/>
+  <path fill="#93c8c0" d="M53 90 161 65 250 87 326 58 434 90Z"/>
+  <path stroke="#fff" stroke-width="2" d="M58 35h47m-23 5h54m191-17h34m16 28h45"/>
+  <path fill="#337768" d="m79 90 6-44 6 44m-26 0 5-29 5 29m313 0 6-59 6 59m0 0 5-40 5 40m-29 0 4-35 4 35"/>
+  <path stroke="#528d85" stroke-width="2" d="M30 91H450"/>
+  <ellipse cx="236" cy="102" rx="147" ry="5" fill="#94bfbc"/>
+ </g>
+ <g id="truck">
+  <path fill="#193a44" d="M100 75H369V91H100Z"/>
+  <path fill="currentColor" d="M280 90V29Q280 24 287 24H334L358 57 370 60V89Z"/>
+  <path fill="#163947" d="M289 32H331L350 57H289Z"/>
+  <path fill="#4d7a86" d="M301 34H319L335 55H317Z"/>
+  <path stroke="#ffe3a3" stroke-width="6" d="M280 65H370"/>
+  <path fill="#294655" d="M282 81H372V92H280Z"/>
+  <path stroke="#13313f" stroke-width="3" d="M291 71h11m46-14h8v-9"/>
+  <path fill="#fff6b3" d="M360 69H370V76H360Z"/>
+  <use href="#wheel" x="335" y="86"/><use href="#wheel" x="153" y="86"/>
+ </g>
+</defs>
+<use href="#scenery"/>
+<path fill="#209889" d="M129 88V37Q129 23 145 23H288Q299 23 307 32L335 60 357 65 361 88Z"/>
+<path fill="#eaf7e6" d="M134 28H263V63H134Z"/>
+<path fill="#133344" d="M273 30H296L327 60H273Z"/>
+<path fill="#527c8c" d="M281 33H293L315 57H302Z"/>
+<path fill="#135e60" d="M126 82H363V91H126Z"/>
+<path stroke="#fcbb6c" stroke-width="5" d="M130 70H356"/>
+<path fill="#07806e" d="M179 56 192 35H201L188 56ZM193 56 204 39 216 56Z"/>
+<path stroke="#184457" stroke-width="3" d="M272 65h10m35-7h11v-9"/>
+<path fill="#fff8ae" d="M349 71H358V78H349Z"/>
+<use href="#wheel" x="175" y="86"/><use href="#wheel" x="313" y="86"/>
+<g transform="translate(0 120)">
+ <use href="#scenery"/>
+ <path fill="#36535e" d="M94 78V67H268V35H274V78Z"/>
+ <path fill="#eda85b" d="M96 70H273V74H96Z"/>
+ <path fill="#b77040" d="M117 64V42H181V64Zm73 0V31H251V64Z"/>
+ <path fill="#e4a463" d="M120 61V45H178V61Zm73 0V34H248V61Z"/>
+ <path stroke="#935531" stroke-width="3" d="M130 43v21m37-21v21m36-33v33m34-33v33"/>
+ <use href="#truck" color="#de663d"/>
+</g>
+<g transform="translate(0 240)">
+ <use href="#scenery"/>
+ <path fill="#3262a1" d="M110 88V57H221L230 32H296L317 56 365 61 368 88Z"/>
+ <path fill="#133344" d="M230 53 235 37H293L307 53Z"/>
+ <path fill="#54798c" d="M241 38H255L267 52H252Z"/>
+ <path stroke="#3262a1" stroke-width="4" d="M262 35V56"/>
+ <path fill="#1a3544" d="M108 82H370V90H108Z"/>
+ <path stroke="#f9e6bc" stroke-width="4" d="M112 73H367"/>
+ <path stroke="#183747" stroke-width="3" d="M112 56H214M266 62h12M230 62h12"/>
+ <path fill="#fff8bf" d="M355 63H367V69H355Z"/>
+ <use href="#wheel" x="151" y="86"/><use href="#wheel" x="321" y="86"/>
+</g>
+<g transform="translate(0 360)">
+ <use href="#scenery"/>
+ <rect x="96" y="11" width="178" height="65" rx="3" fill="#7d9699"/>
+ <rect x="100" y="14" width="170" height="56" fill="#fff9e7"/>
+ <path fill="#da9f38" d="M100 59H270V70H100ZM159 50 174 25H185L170 50ZM176 50 189 30 202 50Z"/>
+ <use href="#truck" color="#d19a2b"/>
+</g>
+</svg>

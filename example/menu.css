@@ -1,14 +1,16 @@
 main { width: 1160px; padding: 32px; gap: 20px; background-color: #f4f6f7; color: #152e35; font-size: 17px; border-radius: 24px; }
 .row { display: flex; flex-direction: row; }
 header { height: 44px; gap: 6px; }
-.brand { width: 44px; height: 44px; --art: logo; }
+.brand { width: 44px; height: 44px; object-fit: contain; }
 .word { width: 177px; height: 44px; font-size: 29px; }
 button { width: 114px; height: 44px; font-size: 16px; color: #38525b; border-radius: 12px; text-align: center; --hover: #e3e9ec; --active: #d3eee6; }
 .space { width: 95px; }
 .avatar { width: 44px; height: 44px; background-color: #fbd5ac; color: #773519; border-radius: 22px; text-align: center; }
 .profile { width: 106px; height: 44px; padding: 6px; }
 #exit { background-color: #ffffff; width: 96px; --hover: #fce4dc; }
-.hero { background-color: #d4eeed; height: 174px; padding: 28px; gap: 7px; border-radius: 18px; --art: coast; }
+.hero { background-color: #d4eeed; height: 174px; padding: 28px; gap: 8px; border-radius: 18px; background-image: url("images/coast.png"); background-size: cover; background-position: center; }
+.intro { width: 560px; gap: 7px; }
+#vehicle { width: 472px; height: 118px; object-fit: contain; }
 .kicker { font-size: 14px; color: #1b6763; }
 h1 { font-size: 40px; height: 52px; }
 #note { color: #335b63; font-size: 18px; }
