@@ -163,4 +163,9 @@ function act() {
   go(1);
 }
 
+function harborBack() {
+  if (tab === 0) { ui.close(); return; }
+  go(0);
+}
+
 go(0);

@@ -8,7 +8,7 @@ Build native Arma Reforger interfaces with a compact HTML, CSS and JavaScript in
 
 Build and share your own menus in your Arma mods. Add Native Web Menus as a dependency (BC51783E9017C0D2) and call NWM_Menu.Open(markup, css, script). Includes native widgets, packaged images, sprite sheets, JavaScript events and Enforce callbacks. No external runtime required.
 
-Press F7 during gameplay with other menus closed to try Harbor. Pick a vehicle and complete a simulated delivery. Keyboard and mouse recommended. Supports a subset of web standards.
+Open Harbor during gameplay with other menus closed. Press F7 or hold LB / L1 and tap D-pad Right. Navigate with the D-pad, left stick or arrows. Use A / Cross / Enter to select and B / Circle / Esc to go back or close. Mouse input is supported. Console hardware testing is pending. Supports a subset of web standards.
 
 Guide and demo
 https://sagefhopkins.github.io/nativewebmenus/Guide.html
@@ -20,6 +20,8 @@ Terms and contribution permissions
 https://github.com/sagefhopkins/nativewebmenus/blob/main/LICENSE
 
 ## Initial release notes
+
+- Spatial navigation, focus outlines, configurable shortcuts and TV-safe scaling
 
 - Native widget rendering with hover and selection states
 - Image switching, background images and sprite-sheet cropping using native ImageWidgets. Remote images must be bundled before release.

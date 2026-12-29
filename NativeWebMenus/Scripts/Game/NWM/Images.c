@@ -3,7 +3,12 @@ class NWM_Image
 {
  Widget clip;
  ImageWidget picture;
- string source;
+ string source, regionName, sizing;
+
+ void Resize(NWM_Node node)
+ {
+  if (picture) Fit(clip,picture,node.width*node.scale,node.height*node.scale,regionName,sizing);
+ }
  int nativeWidth, nativeHeight;
 
  static string Unwrap(string token)
@@ -69,7 +74,8 @@ class NWM_Image
    string fit = node.style.Get("object-fit");
    if (background) fit = node.style.Get("background-size");
    if (atlas) fragment = "";
-   ok = Fit(holder,image,node.width,node.height,fragment,fit);
+   ok = Fit(holder,image,node.width*node.scale,node.height*node.scale,fragment,fit);
+   if (ok) { regionName = fragment; sizing = fit; }
   }
   if (!ok)
   {

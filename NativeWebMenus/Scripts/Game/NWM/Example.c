@@ -323,6 +323,11 @@ class NWM_Example
   source += "  go(1);\n";
   source += "}\n";
   source += "\n";
+  source += "function harborBack() {\n";
+  source += "  if (tab === 0) { ui.close(); return; }\n";
+  source += "  go(0);\n";
+  source += "}\n";
+  source += "\n";
   source += "go(0);\n";
   return source;
  }

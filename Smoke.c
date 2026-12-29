@@ -113,6 +113,51 @@ modded class SCR_BaseGameMode
   if (!board || board.document.ids.Get("name0").label.GetText() != "Medical supplies") Print("[NWM] dashboard mount FAILED");
   else
   {
+   InputManager input = GetGame().GetInputManager();
+   array<string> names = {"Left","Right","Up","Down","Accept","Back","Modifier","Shortcut"};
+   array<string> buttons = {"pad_left","pad_right","pad_up","pad_down","a","b","shoulder_left","pad_right"};
+   array<string> axes = {"left_thumb_horizontal-","left_thumb_horizontal+","left_thumb_vertical+","left_thumb_vertical-"};
+   bool mapped = true;
+   for (int idx = 0; idx < names.Count(); idx++)
+   {
+    array<string> keys = {};
+    array<BaseContainer> filters = {};
+    input.GetActionKeybinding("NWM_"+names[idx],keys,filters,EInputDeviceType.GAMEPAD);
+    if (!keys.Contains("gamepad0:"+buttons[idx])) mapped = false;
+    if (idx < 4 && !keys.Contains("gamepad0:"+axes[idx])) mapped = false;
+   }
+   if (mapped) Print("[NWM] bindings PASS");
+   else Print("[NWM] bindings FAILED");
+   NWM_Navigation nav = board.navigation;
+   nav.Focus(nav.First());
+   nav.Direction(0.3,0,0.1);
+   bool moved = nav.current && nav.current.node.id == "nav0";
+   nav.Direction(1,0,0.01);
+   nav.Direction(1,0,0.1);
+   moved = moved && nav.current.node.id == "nav1";
+   nav.Direction(1,0,0.3);
+   if (moved && nav.current.node.id == "nav2" && nav.showing) Print("[NWM] navigation PASS");
+   else Print("[NWM] navigation FAILED");
+   nav.Select();
+   nav.Move(0,1);
+   if (board.document.ids.Get("listTitle").caption == "Your vehicles" && nav.current.node.id == "filter") Print("[NWM] selection PASS");
+   else Print("[NWM] selection FAILED");
+   nav.Move(0,1);
+   nav.Move(0,1);
+   nav.Move(0,1);
+   nav.Move(0,1);
+   bool lastRow = nav.current.node.id == "pick3";
+   nav.Move(1,0);
+   if (lastRow && nav.current.node.id == "action") Print("[NWM] reach PASS");
+   else Print("[NWM] reach FAILED "+nav.current.node.id);
+   nav.backScript = "harborBack()";
+   nav.Back();
+   nav.Pointer();
+   if (!nav.showing && board.document.ids.Get("listTitle").caption == "Available contracts") Print("[NWM] back PASS");
+   else Print("[NWM] back FAILED");
+   float fit = NWM_Navigation.Fit(1160,818,960,540);
+   if (fit > 0.53 && fit*906 <= 486.01 && NWM_Navigation.Fit(1160,818,1920,1080) == 1) Print("[NWM] safe area PASS");
+   else Print("[NWM] safe area FAILED");
    NWM_View photo = board.document.ids.Get("vehicle").view;
    NWM_View logo = board.document.ids.Get("logo").view;
    NWM_View hero = board.document.ids.Get("banner").view;

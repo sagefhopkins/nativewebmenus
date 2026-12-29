@@ -6,6 +6,7 @@ class NWM_Node
  TextWidget label;
  NWM_View view;
  bool selected;
+ float scale = 1;
 
  void Caption(string text)
  {
@@ -15,10 +16,11 @@ class NWM_Node
   if (style.Get("text-align") != "center") return;
   float sx, sy;
   label.GetTextSize(sx,sy);
+  sx = sx/scale;
   if (sx < 1 || sx >= width) sx = caption.Length()*font*0.5;
   float offset = Math.Max(0,(width-sx)/2);
-  FrameSlot.SetPos(label,offset,(height-font-10)/2);
-  FrameSlot.SetSize(label,width-offset,font+10);
+  FrameSlot.SetPos(label,offset*scale,(height-font-10)*scale/2);
+  FrameSlot.SetSize(label,(width-offset)*scale,(font+10)*scale);
  }
  int x, y, width, height, font, ink, fill, hover;
  bool row;

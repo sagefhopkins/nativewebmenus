@@ -11,17 +11,21 @@ modded class SCR_BaseGameMode
  {
   InputManager input = GetGame().GetInputManager();
   if (!input || !GetGame().GetPlayerController()) return;
-  input.ActivateContext("NWM_Context");
-  if (!input.GetActionTriggered("NWM_Open")) return;
+  bool shortcut = NWM_Navigation.Shortcut("NWM_Context","NWM_Shortcut","NWM_Modifier");
+  if (!shortcut && !input.GetActionTriggered("NWM_Open")) return;
   NWM_Menu active = NWM_Menu.Cast(GetGame().GetMenuManager().GetTopMenu());
   if (active)
   {
+   if (!active.harbor) return;
    active.Dismiss();
    return;
   }
   if (GetGame().GetMenuManager().GetTopMenu()) return;
   NWM_Menu menu = NWM_Menu.Open(NWM_Example.html(),NWM_Example.css(),NWM_Example.js());
-  if (menu) menu.actions.onNative.Insert(NWM_Preview);
+  if (!menu) return;
+  menu.harbor = true;
+  menu.navigation.backScript = "harborBack()";
+  menu.actions.onNative.Insert(NWM_Preview);
  }
 
  protected void NWM_Preview(NWM_NativeCall request, NWM_Document doc)

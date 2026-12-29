@@ -48,9 +48,9 @@ try {
         $output = Get-Content -Raw -LiteralPath $log.FullName
         if ($output -match 'Virtual Machine Exception|Can.t compile "Game"|\[NWM\].*(FAILED|unavailable)') { break }
         if (!$output) { continue }
-        $missing = @('layout','actions','validation','native widgets','tutorial','packaged images','native resources','sprites','native return','state','limits','collections','closures','promises','async native','dashboard','settlement','language','cancellation') | Where-Object { !$output.Contains("[NWM] $_ PASS") }
+        $missing = @('bindings','reach','navigation','selection','back','safe area','layout','actions','validation','native widgets','tutorial','packaged images','native resources','sprites','native return','state','limits','collections','closures','promises','async native','dashboard','settlement','language','cancellation') | Where-Object { !$output.Contains("[NWM] $_ PASS") }
         if (!$missing) {
-            Write-Output "Native Web Menus passed all nineteen checks. See $($log.FullName)"
+            Write-Output "Native Web Menus passed all 25 checks. See $($log.FullName)"
             return
         }
         if ($output.Contains('[NWM] cancellation PASS')) { throw "Missing checks: $missing. See $($log.FullName)" }

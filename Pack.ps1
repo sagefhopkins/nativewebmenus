@@ -66,6 +66,7 @@ foreach ($part in 'css','html','js') {
     if ($part -eq 'html') { $text = $text.Replace('src="images/logo.png"',('src="' + $browserImages['images/logo.png'] + '"')) }
     $preview = $preview.Replace("@@$($part.ToUpper())@@",$text)
 }
+$preview = $preview.Replace('@@NAVIGATION@@',(Get-Content -Raw "$PSScriptRoot/BrowserNavigation.js"))
 $preview = $preview.Replace('@@BRIDGE@@',(Get-Content -Raw "$PSScriptRoot/BrowserImages.js"))
 $preview = $preview.Replace('@@IMAGES@@',($browserImages | ConvertTo-Json -Compress))
 $module = Get-Content -Raw -Encoding UTF8 "$PSScriptRoot\example\fleet.js"

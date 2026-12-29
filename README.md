@@ -8,10 +8,12 @@ Build interactive Arma Reforger menus with HTML, CSS and a JavaScript subset. Th
 
 ## Start here
 
+[Controller and keyboard controls](#controller-and-keyboard-controls)
+
 | Goal | Start with |
 | --- | --- |
 | Try the sample without installing tools | Open [Harbor.html](Harbor.html) in a browser. Its delivery response is simulated. |
-| Try the add-on in a game session | Enable Native Web Menus and press **F7** in gameplay with other menus closed. This applies to the demo-enabled build. |
+| Try the add-on in a game session | Enable Native Web Menus and press **F7** or hold **LB / L1** and tap **D-pad Right** in gameplay with other menus closed. This applies to the demo-enabled build. |
 | Build menus for another mod | Add the project dependency and follow [Your first menu](#your-first-menu). |
 | Work on the framework | Start with [Local development](#local-development) and run [Verification](#verification) before publishing. |
 
@@ -25,7 +27,7 @@ Use Windows, Steam, Arma Reforger and Arma Reforger Tools. Start Steam, open Pow
 .\WebMenus\Play.ps1 -Showcase
 ```
 
-The showcase opens Harbor automatically on Everon. For a regular session run `.\WebMenus\Play.ps1`, leave the Game Master editor or deployment screen, then press **F7**. For a different Steam library use `.\WebMenus\Play.ps1 -SteamCommon 'D:\SteamLibrary\steamapps\common'`.
+The showcase opens Harbor automatically on Everon. For a regular session run `.\WebMenus\Play.ps1`, leave the Game Master editor or deployment screen, then press **F7** or hold **LB / L1** and tap **D-pad Right**. For a different Steam library use `.\WebMenus\Play.ps1 -SteamCommon 'D:\SteamLibrary\steamapps\common'`.
 
 | File | Purpose |
 | --- | --- |
@@ -43,7 +45,7 @@ Edit the sources under `example/`. Running `.\WebMenus\Pack.ps1` overwrites gene
 Create a small counter in your own add-on. The example below is also available as a [complete Enforce class](examples/NWM_FirstMenu.c).
 
 1. Add `"BC51783E9017C0D2"` to the existing `Dependencies` block of your project's `addon.gproj`. Keep the rest of your dependencies. Make the framework available to Workbench and reload your project.
-2. Copy [NWM_FirstMenu.c](examples/NWM_FirstMenu.c) into your add-on's `Scripts/Game/` directory. It wraps the following three snippets into one client-side class. The demo's F7 binding still opens Harbor.
+2. Copy [NWM_FirstMenu.c](examples/NWM_FirstMenu.c) into your add-on's `Scripts/Game/` directory. It wraps the following three snippets into one client-side class. The demo shortcuts still open Harbor.
 3. Call `NWM_FirstMenu.Open();` from an existing local player action when the workspace is ready and other menus are closed. The caller supplies the input binding. The function returns the menu, or null if opening fails.
 4. Press **Add parcel** twice. The caption should read **Parcels 2**. Close and reopen the counter to verify that it resets to zero.
 
@@ -94,6 +96,50 @@ In [the interactive guide](Guide.html#playground), edit these snippets and press
 4. Try **Oldest first** in Wallet, then return to Overview. Close the menu to clear the simulation.
 
 The sample does not spawn vehicles, perform server transactions or connect to a database. [Demo.c](NativeWebMenus/Scripts/Game/NWM/Demo.c) returns a local acknowledgment. Follow the call from `act()` through `settle()` in [menu.js](example/menu.js) to `Driver.finish()` in [fleet.js](example/fleet.js).
+
+## Controller and keyboard controls
+
+| Action | Xbox | PlayStation | Keyboard |
+| --- | --- | --- | --- |
+| Open Harbor during gameplay | Hold LB, tap D-pad Right | Hold L1, tap D-pad Right | F7 |
+| Move focus | D-pad or left stick | D-pad or left stick | Arrow keys |
+| Select | A | Cross | Enter |
+| Back | B | Circle | Escape |
+
+Start with other menus closed. Release the opening chord before navigating. Harbor goes back to Overview from Contracts, Garage or Wallet. Back on Overview closes Harbor. A custom menu closes on Back by default. Use the on-screen Close button to leave Harbor from any page.
+
+The **amber outline** marks what Select will activate. The filled tab or row shows the current selection. With no focus yet, the first navigation input focuses the first available control. Hold a direction to repeat after 380 ms, then every 150 ms. The stick threshold is 55% on the dominant axis. Moving the mouse switches to pointer interaction. Navigation restores the focus indicator and input hints.
+
+**Try a delivery.** Move across the header to Garage and select it. Move down past the filter to the second View button, select the flatbed, then move right and choose Use this vehicle. Open Contracts, choose a route, accept and complete it. Check the payment in Wallet. Press Back twice to return home and close.
+
+**Browser preview.** Open [Harbor](Harbor.html) in a focused tab. Use the arrows and Enter or connect a standard-mapped gamepad and press a button. Gamepad access depends on browser support and a secure origin such as GitHub Pages or localhost. The preview starts open. The shortcut toggles the demo and reopening resets it. The guide playground runs snippets separately.
+
+### Integrate a custom menu
+
+Every visible, enabled element with an `onclick` handler is a navigation target. The framework ranks targets by distance and alignment in the requested direction. Use the same handler for clicks and Select. Keep controls separated and check that every action can be reached. To change the inner outline color set `--focus: #42d8cf;` on a button.
+
+```c
+NWM_Menu menu = NWM_Menu.Open(markup, css, script);
+if (menu) menu.navigation.backScript = "goBack()";
+```
+
+Define `goBack()` in your menu script to handle subpages and call `ui.close()` at the top level. Omit the assignment for a single-page menu. To set initial focus after opening, call `menu.navigation.Focus(menu.document.ids.Get("start").view)` with an existing clickable ID.
+
+**Custom shortcuts.** Bind your own button and optional modifier in your add-on's input context. Poll the helper once per local gameplay update, with a player present. Replace these sample action names with your own. Keep the returned menu reference if your integration needs it.
+
+```c
+if (!GetGame().GetMenuManager().GetTopMenu() &&
+    NWM_Navigation.Shortcut("Parcel_Context", "Parcel_Open", "Parcel_Modifier"))
+{
+ NWM_FirstMenu.Open();
+}
+```
+
+Omit the third argument for a single button. The helper activates the named context and checks for a fresh button press while the modifier is held. See [input bindings](NativeWebMenus/Configs/System/chimeraInputCommon.conf) and [Harbor's opener](NativeWebMenus/Scripts/Game/NWM/Demo.c). The shipped demo uses `NWM_Modifier` and `NWM_Shortcut`. Choose a different combination for your own mod. These are author-configured bindings. There is no in-menu remapping screen.
+
+**TV layout.** The native renderer centers the root and scales it down to leave at least 5% on each edge, reserving room for hints. Text, images, artwork, widgets and hit areas scale together. Keep children within the declared root dimensions. Use large type and test at your target viewing distance.
+
+**Verification scope.** PC diagnostics exercise the bindings, spatial focus, selection, Back and scaling. Xbox Series X|S and PS5 hardware, physical controllers and conflicts with gameplay bindings still need playtesting.
 
 ## HTML and events
 
@@ -230,7 +276,7 @@ Reference `images/poster.jpg` in the menu. No URL or access token is needed on t
 | PNG/JPEG source imports, EDDS, named sprites and sprite crops | Implemented. Remote sources must be imported before packaging. |
 | HTTP, `fetch()`, JSON parsing and custom web fonts | No built-in script API. The sample uses game fonts and local replies. |
 | Browser DOM, JavaScript timers and remote scripts | Unsupported |
-| Console and controller navigation | Unverified. The demo uses keyboard and mouse. |
+| Console and controller navigation | Framework navigation implemented. [Controls and testing scope](#controller-and-keyboard-controls). |
 
 ## Enforce integration
 
@@ -241,7 +287,7 @@ NWM_Menu menu = NWM_Menu.Open(markup, css, script);
 if (menu) menu.actions.onNative.Insert(OnNative);
 ```
 
-Supply raw strings at runtime. The optional third argument runs once after widgets mount. To call custom handlers during initialization, open with two arguments, register the handlers, then call `menu.actions.Run(menu.document, script)`. On failure read `menu.actions.lastError`. See [Demo.c](NativeWebMenus/Scripts/Game/NWM/Demo.c). Remove Demo.c and the chimeraInputCommon.conf pair from a library-only build to omit the F7 demo. Keep the menu preset and layout.
+Supply raw strings at runtime. The optional third argument runs once after widgets mount. To call custom handlers during initialization, open with two arguments, register the handlers, then call `menu.actions.Run(menu.document, script)`. On failure read `menu.actions.lastError`. See [Demo.c](NativeWebMenus/Scripts/Game/NWM/Demo.c). Keep the input configuration and menu preset for framework navigation. Use a separate input context in your own add-on.
 
 ## JavaScript API
 
@@ -374,7 +420,9 @@ Run this from the repository root with the test client closed.
 
 The launcher stages a separate diagnostic build, checks the guide's example, parser, native widgets, event dispatch, async behavior and Harbor payout, then stops only its own test process. Read the latest `console.log` under `.local/NWMtest/client/logs`. Showcase logs are under `.local/HarborDemo/client/logs`.
 
-Before a release, manually exercise F7, hover, press-and-drag cancellation, close and reopen, and text fit at multiple resolutions. Test one consuming add-on against the packaged dependency. The browser preview cannot verify engine input, native fonts or Workshop packaging.
+Run `python tests/browser_navigation.py` from the repository root with Python Playwright and Microsoft Edge to check the offline guide and Harbor using a simulated standard gamepad and keyboard.
+
+Before a release, manually exercise the controller shortcut, D-pad and stick repeat, device switching, Select, Back, F7, hover, press-and-drag cancellation, close and reopen, and text fit at multiple resolutions. Test one consuming add-on against the packaged dependency. The browser preview cannot verify engine input, native fonts or Workshop packaging.
 
 ## Troubleshooting
 
@@ -402,7 +450,7 @@ Please [open an issue](https://github.com/sagefhopkins/nativewebmenus/issues) or
 
 ## Workshop release
 
-**Release scope.** The publishable project is [NativeWebMenus/addon.gproj](NativeWebMenus/addon.gproj). The repository, preview site, tests, launchers and local profiles stay outside the shipping folder. The included demo adds an F7 binding. Keep it enabled for Harbor. Removing it changes the player instructions and requires retesting.
+**Release scope.** The publishable project is [NativeWebMenus/addon.gproj](NativeWebMenus/addon.gproj). The repository, preview site, tests, launchers and local profiles stay outside the shipping folder. The included demo adds F7 and LB / L1 + D-pad Right. Keep it enabled for Harbor. Removing it changes the player instructions and requires retesting.
 
 1. **Prepare the build.** Run Pack.ps1, then the verification steps above. Check that the project GUID is `BC51783E9017C0D2` and that test-only scripts were not copied into `NativeWebMenus/`.
 2. **Prepare the listing.** Review the [Workshop copy](WORKSHOP.md). Use APL-ND and retain the menu and contribution permissions in the listing. Verify the release version and visibility. Use actual in-game captures for the preview and screenshots. Keep each JPG or PNG at or below 2 MB. If using a custom license include its full text in `license.txt` at the add-on root.
@@ -413,4 +461,4 @@ See Bohemia's [Mod Publishing Process](https://community.bistudio.com/wiki/Arma_
 
 ## Maintaining the guide
 
-Edit [README.md](README.md) and [Guide.template.html](Guide.template.html). [BrowserImages.js](BrowserImages.js) supplies the browser image methods for both the guide and Harbor. Run `.\WebMenus\Build-Docs.ps1` with PowerShell 7 to regenerate Guide.html and the downloadable first-menu class. The first HTML, CSS and JavaScript code blocks under Your first menu are the tutorial source. Ship the source folder alongside the guide if readers need the linked project files. The add-on itself has no documentation build dependency.
+[BrowserNavigation.js](BrowserNavigation.js) supplies the preview controls. Run Pack.ps1 after editing them. Edit [README.md](README.md) and [Guide.template.html](Guide.template.html). [BrowserImages.js](BrowserImages.js) supplies the browser image methods for both the guide and Harbor. Run `.\WebMenus\Build-Docs.ps1` with PowerShell 7 to regenerate Guide.html and the downloadable first-menu class. The first HTML, CSS and JavaScript code blocks under Your first menu are the tutorial source. Ship the source folder alongside the guide if readers need the linked project files. The add-on itself has no documentation build dependency.

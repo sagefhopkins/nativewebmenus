@@ -21,6 +21,7 @@ main{min-width:0;padding:36px 0 120px}article{max-width:870px}h1,h2,h3{line-heig
 <p>Build interactive Arma Reforger menus with HTML, CSS and a JavaScript subset. The add-on parses your source in Enforce Script and draws native widgets. Players need the packaged add-on and its game dependency. There is no browser, Node service or DLL to install.</p>
 <p><a href="Guide.html">Search the guide and try the playground</a> · <a href="Harbor.html">Open Harbor</a> · <a href="#your-first-menu">First menu</a> · <a href="#workshop-release">Workshop checklist</a></p>
 <h2 id="start-here">Start here</h2>
+<p><a href="#controller-and-keyboard-controls">Controller and keyboard controls</a></p>
 <table>
 <thead>
 <tr>
@@ -35,7 +36,7 @@ main{min-width:0;padding:36px 0 120px}article{max-width:870px}h1,h2,h3{line-heig
 </tr>
 <tr>
 <td>Try the add-on in a game session</td>
-<td>Enable Native Web Menus and press <strong>F7</strong> in gameplay with other menus closed. This applies to the demo-enabled build.</td>
+<td>Enable Native Web Menus and press <strong>F7</strong> or hold <strong>LB / L1</strong> and tap <strong>D-pad Right</strong> in gameplay with other menus closed. This applies to the demo-enabled build.</td>
 </tr>
 <tr>
 <td>Build menus for another mod</td>
@@ -52,7 +53,7 @@ main{min-width:0;padding:36px 0 120px}article{max-width:870px}h1,h2,h3{line-heig
 <p>Use Windows, Steam, Arma Reforger and Arma Reforger Tools. Start Steam, open PowerShell in the repository root and run one command at a time. The scripts and HTML files live in the source distribution. Workshop players do not run them.</p>
 <pre><code class="language-powershell">.\WebMenus\Play.ps1 -Showcase
 </code></pre>
-<p>The showcase opens Harbor automatically on Everon. For a regular session run <code>.\WebMenus\Play.ps1</code>, leave the Game Master editor or deployment screen, then press <strong>F7</strong>. For a different Steam library use <code>.\WebMenus\Play.ps1 -SteamCommon 'D:\SteamLibrary\steamapps\common'</code>.</p>
+<p>The showcase opens Harbor automatically on Everon. For a regular session run <code>.\WebMenus\Play.ps1</code>, leave the Game Master editor or deployment screen, then press <strong>F7</strong> or hold <strong>LB / L1</strong> and tap <strong>D-pad Right</strong>. For a different Steam library use <code>.\WebMenus\Play.ps1 -SteamCommon 'D:\SteamLibrary\steamapps\common'</code>.</p>
 <table>
 <thead>
 <tr>
@@ -92,7 +93,7 @@ main{min-width:0;padding:36px 0 120px}article{max-width:870px}h1,h2,h3{line-heig
 <p>Create a small counter in your own add-on. The example below is also available as a <a href="examples/NWM_FirstMenu.c">complete Enforce class</a>.</p>
 <ol>
 <li>Add <code>&quot;BC51783E9017C0D2&quot;</code> to the existing <code>Dependencies</code> block of your project's <code>addon.gproj</code>. Keep the rest of your dependencies. Make the framework available to Workbench and reload your project.</li>
-<li>Copy <a href="examples/NWM_FirstMenu.c">NWM_FirstMenu.c</a> into your add-on's <code>Scripts/Game/</code> directory. It wraps the following three snippets into one client-side class. The demo's F7 binding still opens Harbor.</li>
+<li>Copy <a href="examples/NWM_FirstMenu.c">NWM_FirstMenu.c</a> into your add-on's <code>Scripts/Game/</code> directory. It wraps the following three snippets into one client-side class. The demo shortcuts still open Harbor.</li>
 <li>Call <code>NWM_FirstMenu.Open();</code> from an existing local player action when the workspace is ready and other menus are closed. The caller supplies the input binding. The function returns the menu, or null if opening fails.</li>
 <li>Press <strong>Add parcel</strong> twice. The caption should read <strong>Parcels 2</strong>. Close and reopen the counter to verify that it resets to zero.</li>
 </ol>
@@ -129,6 +130,63 @@ function add() {
 <li>Try <strong>Oldest first</strong> in Wallet, then return to Overview. Close the menu to clear the simulation.</li>
 </ol>
 <p>The sample does not spawn vehicles, perform server transactions or connect to a database. <a href="NativeWebMenus/Scripts/Game/NWM/Demo.c">Demo.c</a> returns a local acknowledgment. Follow the call from <code>act()</code> through <code>settle()</code> in <a href="example/menu.js">menu.js</a> to <code>Driver.finish()</code> in <a href="example/fleet.js">fleet.js</a>.</p>
+<h2 id="controller-and-keyboard-controls">Controller and keyboard controls</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Xbox</th>
+<th>PlayStation</th>
+<th>Keyboard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open Harbor during gameplay</td>
+<td>Hold LB, tap D-pad Right</td>
+<td>Hold L1, tap D-pad Right</td>
+<td>F7</td>
+</tr>
+<tr>
+<td>Move focus</td>
+<td>D-pad or left stick</td>
+<td>D-pad or left stick</td>
+<td>Arrow keys</td>
+</tr>
+<tr>
+<td>Select</td>
+<td>A</td>
+<td>Cross</td>
+<td>Enter</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>B</td>
+<td>Circle</td>
+<td>Escape</td>
+</tr>
+</tbody>
+</table>
+<p>Start with other menus closed. Release the opening chord before navigating. Harbor goes back to Overview from Contracts, Garage or Wallet. Back on Overview closes Harbor. A custom menu closes on Back by default. Use the on-screen Close button to leave Harbor from any page.</p>
+<p>The <strong>amber outline</strong> marks what Select will activate. The filled tab or row shows the current selection. With no focus yet, the first navigation input focuses the first available control. Hold a direction to repeat after 380 ms, then every 150 ms. The stick threshold is 55% on the dominant axis. Moving the mouse switches to pointer interaction. Navigation restores the focus indicator and input hints.</p>
+<p><strong>Try a delivery.</strong> Move across the header to Garage and select it. Move down past the filter to the second View button, select the flatbed, then move right and choose Use this vehicle. Open Contracts, choose a route, accept and complete it. Check the payment in Wallet. Press Back twice to return home and close.</p>
+<p><strong>Browser preview.</strong> Open <a href="Harbor.html">Harbor</a> in a focused tab. Use the arrows and Enter or connect a standard-mapped gamepad and press a button. Gamepad access depends on browser support and a secure origin such as GitHub Pages or localhost. The preview starts open. The shortcut toggles the demo and reopening resets it. The guide playground runs snippets separately.</p>
+<h3 id="integrate-a-custom-menu">Integrate a custom menu</h3>
+<p>Every visible, enabled element with an <code>onclick</code> handler is a navigation target. The framework ranks targets by distance and alignment in the requested direction. Use the same handler for clicks and Select. Keep controls separated and check that every action can be reached. To change the inner outline color set <code>--focus: #42d8cf;</code> on a button.</p>
+<pre><code class="language-c">NWM_Menu menu = NWM_Menu.Open(markup, css, script);
+if (menu) menu.navigation.backScript = &quot;goBack()&quot;;
+</code></pre>
+<p>Define <code>goBack()</code> in your menu script to handle subpages and call <code>ui.close()</code> at the top level. Omit the assignment for a single-page menu. To set initial focus after opening, call <code>menu.navigation.Focus(menu.document.ids.Get(&quot;start&quot;).view)</code> with an existing clickable ID.</p>
+<p><strong>Custom shortcuts.</strong> Bind your own button and optional modifier in your add-on's input context. Poll the helper once per local gameplay update, with a player present. Replace these sample action names with your own. Keep the returned menu reference if your integration needs it.</p>
+<pre><code class="language-c">if (!GetGame().GetMenuManager().GetTopMenu() &amp;&amp;
+    NWM_Navigation.Shortcut(&quot;Parcel_Context&quot;, &quot;Parcel_Open&quot;, &quot;Parcel_Modifier&quot;))
+{
+ NWM_FirstMenu.Open();
+}
+</code></pre>
+<p>Omit the third argument for a single button. The helper activates the named context and checks for a fresh button press while the modifier is held. See <a href="NativeWebMenus/Configs/System/chimeraInputCommon.conf">input bindings</a> and <a href="NativeWebMenus/Scripts/Game/NWM/Demo.c">Harbor's opener</a>. The shipped demo uses <code>NWM_Modifier</code> and <code>NWM_Shortcut</code>. Choose a different combination for your own mod. These are author-configured bindings. There is no in-menu remapping screen.</p>
+<p><strong>TV layout.</strong> The native renderer centers the root and scales it down to leave at least 5% on each edge, reserving room for hints. Text, images, artwork, widgets and hit areas scale together. Keep children within the declared root dimensions. Use large type and test at your target viewing distance.</p>
+<p><strong>Verification scope.</strong> PC diagnostics exercise the bindings, spatial focus, selection, Back and scaling. Xbox Series X|S and PS5 hardware, physical controllers and conflicts with gameplay bindings still need playtesting.</p>
 <h2 id="html-and-events">HTML and events</h2>
 <table>
 <thead>
@@ -316,7 +374,7 @@ nextVehicle();
 </tr>
 <tr>
 <td>Console and controller navigation</td>
-<td>Unverified. The demo uses keyboard and mouse.</td>
+<td>Framework navigation implemented. <a href="#controller-and-keyboard-controls">Controls and testing scope</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -325,7 +383,7 @@ nextVehicle();
 <pre><code class="language-c">NWM_Menu menu = NWM_Menu.Open(markup, css, script);
 if (menu) menu.actions.onNative.Insert(OnNative);
 </code></pre>
-<p>Supply raw strings at runtime. The optional third argument runs once after widgets mount. To call custom handlers during initialization, open with two arguments, register the handlers, then call <code>menu.actions.Run(menu.document, script)</code>. On failure read <code>menu.actions.lastError</code>. See <a href="NativeWebMenus/Scripts/Game/NWM/Demo.c">Demo.c</a>. Remove Demo.c and the chimeraInputCommon.conf pair from a library-only build to omit the F7 demo. Keep the menu preset and layout.</p>
+<p>Supply raw strings at runtime. The optional third argument runs once after widgets mount. To call custom handlers during initialization, open with two arguments, register the handlers, then call <code>menu.actions.Run(menu.document, script)</code>. On failure read <code>menu.actions.lastError</code>. See <a href="NativeWebMenus/Scripts/Game/NWM/Demo.c">Demo.c</a>. Keep the input configuration and menu preset for framework navigation. Use a separate input context in your own add-on.</p>
 <h2 id="javascript-api">JavaScript API</h2>
 <p>This separate example expects a label with <code>id=&quot;role&quot;</code>, a label with <code>id=&quot;task&quot;</code> and a button with <code>onclick=&quot;confirmRole()&quot;</code>. Each menu has independent state. This example uses a custom Enforce handler and reads its reply synchronously.</p>
 <pre><code class="language-js">function confirmRole() {
@@ -453,7 +511,8 @@ ui.setText(&quot;summary&quot;, &quot;Items &quot; + total);
 <pre><code class="language-powershell">.\WebMenus\Play.ps1 -Smoke
 </code></pre>
 <p>The launcher stages a separate diagnostic build, checks the guide's example, parser, native widgets, event dispatch, async behavior and Harbor payout, then stops only its own test process. Read the latest <code>console.log</code> under <code>.local/NWMtest/client/logs</code>. Showcase logs are under <code>.local/HarborDemo/client/logs</code>.</p>
-<p>Before a release, manually exercise F7, hover, press-and-drag cancellation, close and reopen, and text fit at multiple resolutions. Test one consuming add-on against the packaged dependency. The browser preview cannot verify engine input, native fonts or Workshop packaging.</p>
+<p>Run <code>python tests/browser_navigation.py</code> from the repository root with Python Playwright and Microsoft Edge to check the offline guide and Harbor using a simulated standard gamepad and keyboard.</p>
+<p>Before a release, manually exercise the controller shortcut, D-pad and stick repeat, device switching, Select, Back, F7, hover, press-and-drag cancellation, close and reopen, and text fit at multiple resolutions. Test one consuming add-on against the packaged dependency. The browser preview cannot verify engine input, native fonts or Workshop packaging.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <table>
 <thead>
@@ -514,7 +573,7 @@ ui.setText(&quot;summary&quot;, &quot;Items &quot; + total);
 <p>For example, a garage add-on can replace Harbor's vehicle art and connect its buttons to a server. A separate release of a modified interpreter is outside the permission. <a href="https://www.bohemia.net/en/licenses/arma-public-license-nd">APL-ND</a> permits private modifications for noncommercial Arma use.</p>
 <p>Please <a href="https://github.com/sagefhopkins/nativewebmenus/issues">open an issue</a> or submit a pull request for framework improvements. The contribution permission covers development forks for that purpose. Include a minimal example and verification results. Read the <a href="LICENSE">license and additional permissions</a> before submitting.</p>
 <h2 id="workshop-release">Workshop release</h2>
-<p><strong>Release scope.</strong> The publishable project is <a href="NativeWebMenus/addon.gproj">NativeWebMenus/addon.gproj</a>. The repository, preview site, tests, launchers and local profiles stay outside the shipping folder. The included demo adds an F7 binding. Keep it enabled for Harbor. Removing it changes the player instructions and requires retesting.</p>
+<p><strong>Release scope.</strong> The publishable project is <a href="NativeWebMenus/addon.gproj">NativeWebMenus/addon.gproj</a>. The repository, preview site, tests, launchers and local profiles stay outside the shipping folder. The included demo adds F7 and LB / L1 + D-pad Right. Keep it enabled for Harbor. Removing it changes the player instructions and requires retesting.</p>
 <ol>
 <li><strong>Prepare the build.</strong> Run Pack.ps1, then the verification steps above. Check that the project GUID is <code>BC51783E9017C0D2</code> and that test-only scripts were not copied into <code>NativeWebMenus/</code>.</li>
 <li><strong>Prepare the listing.</strong> Review the <a href="WORKSHOP.md">Workshop copy</a>. Use APL-ND and retain the menu and contribution permissions in the listing. Verify the release version and visibility. Use actual in-game captures for the preview and screenshots. Keep each JPG or PNG at or below 2 MB. If using a custom license include its full text in <code>license.txt</code> at the add-on root.</li>
@@ -523,7 +582,7 @@ ui.setText(&quot;summary&quot;, &quot;Items &quot; + total);
 </ol>
 <p>See Bohemia's <a href="https://community.bistudio.com/wiki/Arma_Reforger%3APublishing_Process">Mod Publishing Process</a> for the current Workbench submission and update steps.</p>
 <h2 id="maintaining-the-guide">Maintaining the guide</h2>
-<p>Edit <a href="README.md">README.md</a> and <a href="Guide.template.html">Guide.template.html</a>. <a href="BrowserImages.js">BrowserImages.js</a> supplies the browser image methods for both the guide and Harbor. Run <code>.\WebMenus\Build-Docs.ps1</code> with PowerShell 7 to regenerate Guide.html and the downloadable first-menu class. The first HTML, CSS and JavaScript code blocks under Your first menu are the tutorial source. Ship the source folder alongside the guide if readers need the linked project files. The add-on itself has no documentation build dependency.</p>
+<p><a href="BrowserNavigation.js">BrowserNavigation.js</a> supplies the preview controls. Run Pack.ps1 after editing them. Edit <a href="README.md">README.md</a> and <a href="Guide.template.html">Guide.template.html</a>. <a href="BrowserImages.js">BrowserImages.js</a> supplies the browser image methods for both the guide and Harbor. Run <code>.\WebMenus\Build-Docs.ps1</code> with PowerShell 7 to regenerate Guide.html and the downloadable first-menu class. The first HTML, CSS and JavaScript code blocks under Your first menu are the tutorial source. Ship the source folder alongside the guide if readers need the linked project files. The add-on itself has no documentation build dependency.</p>
 </article></main></div>
 <template id="mast"><div class="hero"><div class="eyebrow">Arma Reforger &nbsp; / &nbsp; Developer guide</div><svg viewBox="450 0 646 174" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><polygon fill="#ffcb82" points="837 72 835 85 830 97 823 107 813 114 801 119 788 121 775 119 764 114 753 107 746 97 741 85 739 72 741 59 746 48 753 37 764 30 775 25 788 23 801 25 813 30 823 37 830 47 835 59"/><polygon fill="#f6ffff" points="587 45 662 45 662 48 587 48"/><polygon fill="#f6ffff" points="876 30 918 30 918 33 876 33"/><polygon fill="#f6ffff" points="692 66 716 66 716 69 692 69"/><polygon fill="#f6ffff" points="617 50 709 50 709 53 617 53"/><polygon fill="#f6ffff" points="994 34 1064 34 1064 37 994 37"/><polygon fill="#154754" points="721 30 727 34 725 36 719 32"/><polygon fill="#154754" points="725 34 732 29 734 31 727 36"/><polygon fill="#154754" points="744 22 750 26 748 28 742 24"/><polygon fill="#154754" points="748 26 755 21 757 23 750 28"/><polygon fill="#154754" points="698 39 704 43 702 45 696 41"/><polygon fill="#154754" points="702 43 709 38 711 40 704 45"/><polygon fill="#154754" points="1017 57 1023 61 1021 63 1015 59"/><polygon fill="#154754" points="1021 61 1028 56 1030 58 1023 63"/><polygon fill="#9ccfce" points="490 119 543 96 543 125 490 125"/><polygon fill="#9ccfce" points="543 96 611 84 611 125 543 125"/><polygon fill="#9ccfce" points="611 84 694 107 694 125 611 125"/><polygon fill="#9ccfce" points="694 107 761 118 761 125 694 125"/><polygon fill="#9ccfce" points="761 118 872 90 872 125 761 125"/><polygon fill="#9ccfce" points="872 90 933 77 933 125 872 125"/><polygon fill="#9ccfce" points="933 77 1001 102 1001 125 933 125"/><polygon fill="#9ccfce" points="1001 102 1096 67 1096 125 1001 125"/><polygon fill="#67afae" points="544 121 636 98 636 126 544 126"/><polygon fill="#67afae" points="636 98 723 117 723 126 636 126"/><polygon fill="#67afae" points="723 117 831 120 831 126 723 126"/><polygon fill="#67afae" points="831 120 938 90 938 126 831 126"/><polygon fill="#67afae" points="938 90 1002 100 1002 126 938 126"/><polygon fill="#67afae" points="1002 100 1096 78 1096 126 1002 126"/><polygon fill="#66c6c9" points="449 124 1096 120 1076 174 538 174"/><polygon fill="#289ea8" points="518 154 946 132 1070 174 552 174"/><polygon fill="#d4eeed" points="430 105 596 174 430 174"/><polygon fill="#e2fffa" points="588 135 688 135 688 137 588 137"/><polygon fill="#e2fffa" points="642 161 704 161 704 163 642 163"/><polygon fill="#e2fffa" points="800 137 830 137 830 139 800 139"/><polygon fill="#e2fffa" points="750 142 806 142 806 144 750 144"/><polygon fill="#e2fffa" points="779 151 801 151 801 153 779 153"/><polygon fill="#e2fffa" points="543 128 595 128 595 130 543 130"/><polygon fill="#e2fffa" points="627 146 658 146 658 148 627 148"/><polygon fill="#e2fffa" points="759 158 780 158 780 160 759 160"/><polygon fill="#e2fffa" points="615 170 692 170 692 172 615 172"/><polygon fill="#154754" points="673 140 715 140 706 147 683 147"/><polygon fill="#ffffff" points="696 106 696 137 677 137"/><polygon fill="#f89859" points="700 115 713 137 700 137"/><polygon fill="#1c6870" points="809 173 835 145 835 174 809 174"/><polygon fill="#1c6870" points="835 145 870 132 870 174 835 174"/><polygon fill="#1c6870" points="870 132 906 92 906 174 870 174"/><polygon fill="#1c6870" points="906 92 957 96 957 174 906 174"/><polygon fill="#1c6870" points="957 96 1006 109 1006 174 957 174"/><polygon fill="#1c6870" points="1006 109 1062 91 1062 174 1006 174"/><polygon fill="#1c6870" points="1062 91 1078 110 1078 174 1062 174"/><polygon fill="#41987c" points="843 131 891 100 891 131 843 131"/><polygon fill="#41987c" points="891 100 917 93 917 131 891 131"/><polygon fill="#41987c" points="917 93 949 96 949 131 917 131"/><polygon fill="#41987c" points="949 96 997 102 997 131 949 131"/><polygon fill="#41987c" points="997 102 1054 83 1054 131 997 131"/><polygon fill="#41987c" points="1054 83 1096 68 1096 131 1054 131"/><polygon fill="#15585b" points="882 106 889 74 896 106"/><polygon fill="#15585b" points="967 103 974 69 981 103"/><polygon fill="#15585b" points="982 108 989 81 996 108"/><polygon fill="#15585b" points="1047 95 1054 46 1061 95"/><polygon fill="#15585b" points="1061 94 1068 28 1075 94"/><polygon fill="#15585b" points="1077 91 1084 39 1091 91"/><polygon fill="#15585b" points="1014 115 1021 83 1028 115"/><polygon fill="#15585b" points="866 118 873 88 880 118"/><polygon fill="#fff7de" points="913 98 920 44 935 44 943 98"/><polygon fill="#f4ccac" points="932 44 935 44 943 98 935 98"/><polygon fill="#ef754d" points="918 57 937 57 939 69 917 69"/><polygon fill="#154754" points="915 41 940 41 940 46 915 46"/><polygon fill="#154754" points="920 27 935 27 935 42 920 42"/><polygon fill="#ffdc89" points="923 30 931 30 931 40 923 40"/><polygon fill="#ef754d" points="916 27 928 18 939 27"/><polygon fill="#154754" points="927 12 929 12 929 21 927 21"/><polygon fill="#154754" points="924 81 930 81 930 97 924 97"/><polygon fill="#fff2d6" points="946 92 974 92 974 105 946 105"/><polygon fill="#ef754d" points="943 92 951 83 970 83 976 92"/><polygon fill="#154754" points="954 97 959 97 959 105 954 105"/><polygon fill="#154754" points="964 96 968 96 968 100 964 100"/><polygon fill="#fff2d6" points="991 106 1019 106 1019 119 991 119"/><polygon fill="#ef754d" points="988 106 996 97 1015 97 1021 106"/><polygon fill="#154754" points="999 111 1004 111 1004 119 999 119"/><polygon fill="#154754" points="1009 110 1013 110 1013 114 1009 114"/><polygon fill="#fff2d6" points="866 116 894 116 894 129 866 129"/><polygon fill="#ef754d" points="863 116 871 107 890 107 896 116"/><polygon fill="#154754" points="874 121 879 121 879 129 874 129"/><polygon fill="#154754" points="884 120 888 120 888 124 884 124"/><polygon fill="#0f4954" points="886 174 928 129 928 174 886 174"/><polygon fill="#0f4954" points="928 129 993 137 993 174 928 174"/><polygon fill="#0f4954" points="993 137 1044 106 1044 174 993 174"/><polygon fill="#0f4954" points="1044 106 1078 118 1078 174 1044 174"/><polygon fill="#103b3d" points="983 156 1044 109 1044 156 983 156"/><polygon fill="#103b3d" points="1044 109 1096 90 1096 156 1044 156"/><polygon fill="#103b3d" points="1010 134 1096 130 1096 157 1090 169 1078 174 1010 174"/></svg></div></template>
 <template id="demo"><h2 id="playground">Playground</h2>
