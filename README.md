@@ -1,5 +1,7 @@
 # Native Web Menus
 
+[Live documentation](https://sagefhopkins.github.io/nativewebmenus/) · [Playground](https://sagefhopkins.github.io/nativewebmenus/Guide.html#playground) · [Harbor demo](https://sagefhopkins.github.io/nativewebmenus/Harbor.html)
+
 Build interactive Arma Reforger menus with HTML, CSS and a JavaScript subset. The add-on parses your source in Enforce Script and draws native widgets. Players need the packaged add-on and its game dependency. There is no browser, Node service or DLL to install.
 
 [Search the guide and try the playground](Guide.html) · [Open Harbor](Harbor.html) · [First menu](#your-first-menu) · [Workshop checklist](#workshop-release)

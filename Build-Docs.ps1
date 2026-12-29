@@ -1,7 +1,8 @@
 #requires -Version 7.0
 $ErrorActionPreference = 'Stop'
 $source = Get-Content -Raw -Encoding UTF8 "$PSScriptRoot/README.md"
-$article = (ConvertFrom-Markdown -InputObject $source).Html
+# Keep GitHub's public launch links out of the offline guide.
+$article = (ConvertFrom-Markdown -InputObject ($source -replace '(?m)^\[Live documentation\].*$', '')).Html
 $tutorial = ($source -split '## Your first menu\r?\n')[1] -split '\r?\n## Harbor walkthrough' | Select-Object -First 1
 $example = @('// Generated from the first-menu tutorial by Build-Docs.ps1.', 'class NWM_FirstMenu', '{', ' static NWM_Menu Open()', ' {')
 foreach ($lang in 'html','css','js') {
