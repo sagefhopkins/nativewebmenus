@@ -392,13 +392,21 @@ Before a release, manually exercise F7, hover, press-and-drag cancellation, clos
 | Script execution limit | Split large handlers, bound loops and reduce repeated rendering. Earlier side effects persist. |
 | Browser and game differ | Check the compatibility table. Browser CSS and JavaScript support exceed the game subset. |
 
+## Menu rights and contributions
+
+Create and publish menus in your own Arma add-on with Native Web Menus as an unchanged dependency. Your original menu code and artwork remain yours. You can also adapt Harbor or the tutorial examples for noncommercial Arma use. Credit Native Web Menus by sagefhopkins, retain notices, link to the [project terms](https://github.com/sagefhopkins/nativewebmenus/blob/main/LICENSE) and describe your changes.
+
+For example, a garage add-on can replace Harbor's vehicle art and connect its buttons to a server. A separate release of a modified interpreter is outside the permission. [APL-ND](https://www.bohemia.net/en/licenses/arma-public-license-nd) permits private modifications for noncommercial Arma use.
+
+Please [open an issue](https://github.com/sagefhopkins/nativewebmenus/issues) or submit a pull request for framework improvements. The contribution permission covers development forks for that purpose. Include a minimal example and verification results. Read the [license and additional permissions](LICENSE) before submitting.
+
 ## Workshop release
 
-**Release scope.** The publishable project is [NativeWebMenus/addon.gproj](NativeWebMenus/addon.gproj). The repository, preview site, tests, launchers and local profiles stay outside the shipping folder. The included demo adds an F7 binding. Decide whether to ship it before preparing the listing. Removing it changes the player instructions and requires retesting.
+**Release scope.** The publishable project is [NativeWebMenus/addon.gproj](NativeWebMenus/addon.gproj). The repository, preview site, tests, launchers and local profiles stay outside the shipping folder. The included demo adds an F7 binding. Keep it enabled for Harbor. Removing it changes the player instructions and requires retesting.
 
 1. **Prepare the build.** Run Pack.ps1, then the verification steps above. Check that the project GUID is `BC51783E9017C0D2` and that test-only scripts were not copied into `NativeWebMenus/`.
-2. **Prepare the listing.** Review the [Workshop copy](WORKSHOP.md). Choose a license, release version and visibility. Use actual in-game captures for the preview and screenshots. Keep each JPG or PNG at or below 2 MB. If using a custom license include its full text in `license.txt` at the add-on root.
-3. **Review in Workbench.** Open this project, link the publishing account and choose **Workbench → Publish Project**. Verify the author, description, dependencies, images, license and release notes. Stop before submitting until the owner approves publication.
+2. **Prepare the listing.** Review the [Workshop copy](WORKSHOP.md). Use APL-ND and retain the menu and contribution permissions in the listing. Verify the release version and visibility. Use actual in-game captures for the preview and screenshots. Keep each JPG or PNG at or below 2 MB. If using a custom license include its full text in `license.txt` at the add-on root.
+3. **Review in Workbench.** Open this project, link the publishing account and choose **File → Publish to Workshop**. Verify the author, description, dependencies, images, license and release notes. Stop before submitting until the owner approves publication.
 4. **After publication.** Verify the installed Workshop build with the local source copy disabled. Confirm the GUID resolves as a dependency and the advertised controls work. Record the listing URL and release version in the source documentation.
 
 See Bohemia's [Mod Publishing Process](https://community.bistudio.com/wiki/Arma_Reforger%3APublishing_Process) for the current Workbench submission and update steps.

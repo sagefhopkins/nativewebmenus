@@ -1,0 +1,40 @@
+Native Web Menus
+Copyright 2026 sagefhopkins and contributors
+https://github.com/sagefhopkins/nativewebmenus
+
+The project's original material is licensed under the Arma Public License
+No Derivatives (APL-ND). The complete base terms are incorporated by reference:
+https://www.bohemia.net/en/licenses/arma-public-license-nd
+
+Additional permission for custom menus
+
+You may build, use and distribute your own menus and integration code in your
+own Arma content using Native Web Menus as an unchanged dependency. You retain
+your rights in your original work. Calling the public API does not by itself
+place your independent work under APL-ND.
+
+For noncommercial Arma use, you may also copy, adapt and share the project's
+menu examples as part of such content. This covers Harbor markup, styling,
+JavaScript, menu data, artwork and textures in example/ and their packaged
+equivalents, examples/NWM_FirstMenu.c and menu integration snippets in the
+guide. Keep applicable notices, credit Native Web Menus by sagefhopkins,
+link to the project and these terms, and identify your changes. All other
+applicable APL-ND conditions remain in effect.
+
+This permission excludes the framework, including its parser, interpreter,
+renderer, widgets, native bridge and build tools. It grants no right to
+distribute a modified framework, whether standalone or bundled in another mod.
+APL-ND permits private noncommercial Arma modifications.
+
+Contributions
+
+You may share proposed framework changes as patches or pull requests to the
+official repository, including a development branch in a fork solely for
+preparing and reviewing that contribution. This does not authorize a separate
+release or distribution of modified builds. Submit only work you have the
+right to contribute. By submitting a contribution for inclusion you authorize
+the project maintainers to incorporate, modify and distribute it under these
+same terms, including these additional permissions.
+
+These permissions apply only to rights held by the project licensors.
+Third-party material remains subject to its own terms.
